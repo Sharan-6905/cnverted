@@ -1,10 +1,15 @@
 /* /memory teaser, in the memory palette: light grey ground, #45453F ink, #0071E3 highlights, Inter.
    Pixel mark on the left, one block of copy on the right; stacks on phones. */
+/* a single, non-scrolling screen */
+html:has(.design-memory-page), body:has(.design-memory-page) { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .memory-teaser {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  min-height: min(82vh, 760px);
-  padding: 160px 24px 96px; /* clears the fixed banner + header */
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 126px 24px 40px; /* clears the fixed banner + header */
   background: #d9d9d9;
   color: #45453f;
 }
@@ -30,7 +35,7 @@
 .memory-hl { color: #0071e3; font-weight: 600; }
 
 @media (max-width: 767px) {
-  .memory-teaser { padding: 140px 24px 72px; }
+  .memory-teaser { padding: 120px 24px 32px; }
   .memory-teaser-inner { grid-template-columns: 1fr; gap: 40px; }
   .memory-teaser-mark { width: 112px; }
 }

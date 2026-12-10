@@ -27,6 +27,9 @@ import "./header.css";
 const LOGO_LIGHT_BG = "/crockedglass/logo-mark-color.webp";
 const LOGO_DARK_BG = "/crockedglass/logo-mark-white.webp";
 const CTA_HREF = "https://beta.cnvrted.com";
+// static announcement strip above the nav (height matches --cv-banner-h in header.css)
+const BANNER_H = 36;
+const BANNER = { text: "Your AI forgets everything. We\u2019re fixing that.", cta: "Soon", href: "/memory" };
 
 const RESOURCES = [
   { label: "Product", href: "/product" },
@@ -85,8 +88,8 @@ export default function Header({ threshold = 8, initialTone = "light" }: { thres
       setScrolled(isScrolled);
       const header = headerRef.current;
       if (!header) return;
-      // the row's vertical middle (the header drops 12px once scrolled); one sample inside each half's content
-      const y = 36 + (isScrolled ? 12 : 0);
+      // the row's vertical middle, below the banner (the row drops 12px once scrolled); one sample inside each half's content
+      const y = BANNER_H + 36 + (isScrolled ? 12 : 0);
       const w = window.innerWidth;
       const left = toneAt(Math.min(w * 0.18, 140), y, header);
       const right = toneAt(Math.max(w * 0.82, w - 160), y, header);
@@ -124,6 +127,11 @@ export default function Header({ threshold = 8, initialTone = "light" }: { thres
     <header ref={headerRef} className="cv-header" data-ready={ready} data-scrolled={scrolled} data-tone-left={tone.left} data-tone-right={tone.right}>
       {/* every page using this header has <main id="main-content"> */}
       <a href="#main-content" className="cv-skip">Skip to content</a>
+      <a href={BANNER.href} className="cv-banner">
+        <span className="cv-banner-dot" aria-hidden="true" />
+        <span className="cv-banner-text">{BANNER.text}</span>
+        <span className="cv-banner-cta">{BANNER.cta} <span aria-hidden="true">&rarr;</span></span>
+      </a>
       <div className="cv-pill" aria-hidden="true" />
       <nav className="cv-row" aria-label="Main">
         <div className="cv-group cv-left">

@@ -29,8 +29,8 @@ import "./header.css";
 const LOGO_LIGHT_BG = "/crockedglass/logo-mark-color.webp";
 const LOGO_DARK_BG = "/crockedglass/logo-mark-white.webp";
 const CTA_HREF = "https://beta.cnvrted.com";
-// static announcement strip above the nav (height matches --cv-banner-h in header.css)
-const BANNER_H = 36;
+// space the announcement bar takes above the nav: 10px gap + 44px bar (matches --cv-banner-h in header.css)
+const BANNER_H = 54;
 const BANNER = { text: "The team is cooking something cool", cta: "Take a look", href: "/memory" };
 
 const RESOURCES = [

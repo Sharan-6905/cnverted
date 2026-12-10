@@ -13,10 +13,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/memory",
 });
 
-/** Teaser for the memory work, linked from the announcement banner in the header. */
+/** Teaser for the memory work, linked from the announcement banner in the header.
+ *  One screen, no scrolling: no footer here, and memory.css locks the page to the viewport. */
 export default function MemoryPage() {
   return (
-    <IllustratedShell className="design-memory-page" faqItems={[]}>
+    <IllustratedShell className="design-memory-page" faqItems={[]} footer={<></>}>
       <PageSchema path="/memory" metadata={metadata} type="WebPage" />
       <BreadcrumbSchema trail={[{ name: "Memory" }]} />
       <section className={`memory-teaser ${inter.className}`} aria-labelledby="memory-title">

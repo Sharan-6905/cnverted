@@ -30,9 +30,9 @@
   --cv-link-hover: var(--cv-blue);
 
   --cv-pill-w: 720px; /* width of the condensed glass bar */
-  /* announcement bar above the nav: a rounded, inset bar (not edge to edge) with a gap above it.
+  /* announcement bar above the nav: an inset bar (not edge to edge) stuck to the top edge, rounded at the bottom.
      --cv-banner-h is the space it reserves (gap + bar) and must match BANNER_H in Header.tsx */
-  --cv-banner-gap: 10px;
+  --cv-banner-gap: 0px;
   --cv-banner-bar: 44px;
   --cv-banner-h: calc(var(--cv-banner-gap) + var(--cv-banner-bar));
   --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -66,7 +66,7 @@
   height: var(--cv-banner-bar);
   margin: var(--cv-banner-gap) auto 0;
   padding-inline: 16px;
-  border-radius: 12px;
+  border-radius: 0 0 12px 12px;
   background: #45453f;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
   color: #fff;

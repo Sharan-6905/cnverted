@@ -21,6 +21,8 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import { inter } from "./fonts";
+import { PixelMark } from "./pixel-mark";
 import "./header.css";
 
 // 132px webp (3x the 44px it renders at); this header is on every page, so keep them small.
@@ -29,7 +31,7 @@ const LOGO_DARK_BG = "/crockedglass/logo-mark-white.webp";
 const CTA_HREF = "https://beta.cnvrted.com";
 // static announcement strip above the nav (height matches --cv-banner-h in header.css)
 const BANNER_H = 36;
-const BANNER = { text: "Your AI forgets everything. We\u2019re fixing that.", cta: "Soon", href: "/memory" };
+const BANNER = { text: "The team is cooking something cool", cta: "Take a look", href: "/memory" };
 
 const RESOURCES = [
   { label: "Product", href: "/product" },
@@ -127,10 +129,10 @@ export default function Header({ threshold = 8, initialTone = "light" }: { thres
     <header ref={headerRef} className="cv-header" data-ready={ready} data-scrolled={scrolled} data-tone-left={tone.left} data-tone-right={tone.right}>
       {/* every page using this header has <main id="main-content"> */}
       <a href="#main-content" className="cv-skip">Skip to content</a>
-      <a href={BANNER.href} className="cv-banner">
-        <span className="cv-banner-dot" aria-hidden="true" />
+      <a href={BANNER.href} className={`cv-banner ${inter.className}`}>
+        <PixelMark className="cv-banner-mark" size={14} />
         <span className="cv-banner-text">{BANNER.text}</span>
-        <span className="cv-banner-cta">{BANNER.cta} <span aria-hidden="true">&rarr;</span></span>
+        <span className="cv-banner-cta"><span className="cv-banner-cta-label">{BANNER.cta}</span><span aria-hidden="true">&rarr;</span></span>
       </a>
       <div className="cv-pill" aria-hidden="true" />
       <nav className="cv-row" aria-label="Main">

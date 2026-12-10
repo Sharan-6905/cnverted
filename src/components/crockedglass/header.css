@@ -49,29 +49,43 @@
 .cv-header[data-scrolled="true"] .cv-pill,
 .cv-header[data-scrolled="true"] .cv-row { transform: translateY(12px); }
 
-/* announcement banner: a static dark strip, the whole strip is the link */
+/* announcement banner: a static strip in the memory palette (#45453F ground, #0071E3 accent), Inter;
+   the whole strip is the link */
 .cv-banner {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   height: var(--cv-banner-h);
   padding-inline: 16px;
-  background: var(--cv-ink);
+  background: #45453f;
   color: #fff;
   font-size: 14px;
-  font-weight: 450;
+  font-weight: 400;
   letter-spacing: -0.005em;
   text-decoration: none;
   white-space: nowrap;
 }
-.cv-banner-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #7d8cff; box-shadow: 0 0 0 3px rgba(125, 140, 255, 0.25); }
+.cv-banner-mark { flex: none; color: #fff; }
 .cv-banner-text { overflow: hidden; text-overflow: ellipsis; }
-.cv-banner-cta { flex: none; color: #aab6ff; font-weight: 500; transition: color 160ms ease; }
-.cv-banner:hover .cv-banner-cta, .cv-banner:focus-visible .cv-banner-cta { color: #fff; }
-.cv-banner:focus-visible { outline: 2px solid var(--cv-blue); outline-offset: -2px; }
+.cv-banner-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #0071e3;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 5px;
+  transition: background-color 160ms ease;
+}
+.cv-banner:hover .cv-banner-cta, .cv-banner:focus-visible .cv-banner-cta { background: #0062c4; }
+.cv-banner:focus-visible { outline: 2px solid #0071e3; outline-offset: -2px; }
 /* home.css's `.cg a { color: inherit }` would turn the strip's text dark */
 .cv-header .cv-banner { color: #fff; }
 /* until Header.tsx has measured once, jump straight to the measured tone and scroll state (see `ready` there) */
@@ -280,6 +294,9 @@
 @media (max-width: 479px) {
   .cv-brand-word { display: none; }
   .cv-banner { font-size: 13px; gap: 8px; }
+  /* phones: the button shrinks to its arrow so the whole hook fits */
+  .cv-banner-cta { width: 24px; padding: 0; justify-content: center; }
+  .cv-banner-cta-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cv-header, .cv-pill, .cv-row, .cv-group, .cv-menu, .cv-cta { transition: none; }

@@ -1,41 +1,14 @@
-import { COMPANY, CompanyPage } from "@/components/company-page";
+import { COMPANY, CompanyPage, LAKE } from "@/components/company-page";
 import { Ink } from "@/components/ink";
+import { PersonLinks } from "@/components/person-links";
 import { pageMetadata } from "@/lib/seo";
+import { FOUNDERS } from "@/lib/team";
 
 export const metadata = pageMetadata({
   title: "Contact | Cnvrted",
   description: "How to reach Cnvrted Private Limited.",
   path: "/contact",
 });
-
-const LAKE = {
-  src: "/lake.webp",
-  srcSet: "/lake-640.webp 640w, /lake.webp 1024w",
-  sizes: "(max-width: 700px) 60vw, 34vw",
-  alt: "Two people sitting side by side at the end of a stone jetty, facing a lake covered in green leaves and purple flowers",
-  width: 1024,
-  height: 768,
-};
-
-const FOUNDERS = [
-  {
-    name: "Dhruv",
-    email: "dhruv@cnvrted.com",
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/dhruvprad/" },
-      { label: "X", href: "https://x.com/dhruvprad" },
-      { label: "Website", href: "https://dhruvpradeep.in/" },
-    ],
-  },
-  {
-    name: "Kailas",
-    email: "kailas@cnvrted.com",
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/kailaskrsna/" },
-      { label: "X", href: "https://x.com/kailaskrsna" },
-    ],
-  },
-];
 
 export default function Contact() {
   return (
@@ -61,15 +34,7 @@ export default function Contact() {
             <a href={`mailto:${person.email}`}>
               <Ink seed={i + 5}>{person.email}</Ink>
             </a>
-            {person.links.map((link, n) => (
-              <a
-                key={link.label}
-                href={link.href}
-                aria-label={`${link.label}, ${person.name}`}
-              >
-                <Ink seed={i + n + 2}>{link.label}</Ink>
-              </a>
-            ))}
+            <PersonLinks person={person} seed={i} />
           </li>
         ))}
       </ul>

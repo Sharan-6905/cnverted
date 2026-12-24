@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { COMPANY, CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
 
@@ -15,7 +16,11 @@ export default function Home() {
         </Ink>
       </p>
       <p>
-        <Ink seed={5}>So we took a pivot. Right now, the same team is building</Ink>{" "}
+        <Ink seed={5}>So we took a pivot. Right now, the same</Ink>{" "}
+        <Link href="/team">
+          <Ink seed={4}>team</Ink>
+        </Link>{" "}
+        <Ink seed={1}>is building</Ink>{" "}
         <a href="https://memularity.com">
           <Ink seed={2}>Memularity,</Ink>
         </a>{" "}

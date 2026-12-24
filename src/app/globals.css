@@ -46,6 +46,7 @@ main {
 /* ---- the handwriting ---- */
 
 .letter { flex: 1; max-width: 38rem; display: flex; flex-direction: column; gap: 0.55em; }
+.letter h1 { font-size: 1.25em; font-weight: 400; }
 .word { display: inline-block; }
 a .word { text-decoration: underline; text-decoration-thickness: 1px; }
 .letter p:nth-of-type(even) { padding-left: 0.5em; }
@@ -54,6 +55,17 @@ a .word { text-decoration: underline; text-decoration-thickness: 1px; }
 
 .people { list-style: none; padding: 0 0 0 0.5em; display: grid; gap: 0.35em; }
 .people li { display: flex; flex-wrap: wrap; column-gap: 0.55em; }
+
+/* one pen stroke across the whole phrase, not a dash per word */
+s { position: relative; text-decoration: none; }
+s::after {
+  content: "";
+  position: absolute;
+  inset: 52% -0.2em auto;
+  border-top: 0.055em solid;
+  border-radius: 2px;
+  transform: rotate(-0.6deg);
+}
 
 /* ---- the photo ---- */
 

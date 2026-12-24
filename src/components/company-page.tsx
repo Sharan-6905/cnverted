@@ -21,6 +21,15 @@ export const CARD: Photo = {
   height: 1024,
 };
 
+export const LAKE: Photo = {
+  src: "/lake.webp",
+  srcSet: "/lake-640.webp 640w, /lake.webp 1024w",
+  sizes: "(max-width: 700px) 60vw, 34vw",
+  alt: "Two people sitting side by side at the end of a stone jetty, facing a lake covered in green leaves and purple flowers",
+  width: 1024,
+  height: 768,
+};
+
 /** The one shell every page shares: a handwritten note beside a photo. */
 export function CompanyPage({
   children,

@@ -20,17 +20,21 @@ export default function Creators() {
           <Ink seed={5}>The creators who helped Cnvrted grow. Tap one to watch.</Ink>
         </p>
 
-        <ul className="reels">
+        <ul className="collage">
           {CREATORS.map((creator, i) => (
             <li key={creator.href}>
               <a href={creator.href}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img loading="lazy" {...creator.cover} alt={creator.cover.alt} />
-                <Ink seed={i * 3}>{creator.name}</Ink>
+                <img
+                  loading={i < 4 ? "eager" : "lazy"}
+                  {...creator.cover}
+                  alt={creator.cover.alt}
+                />
+                <span className="slip">
+                  {creator.name}
+                  <span className="sr-only">: {creator.title}</span>
+                </span>
               </a>
-              <p>
-                <Ink seed={i * 5}>{creator.title}</Ink>
-              </p>
             </li>
           ))}
         </ul>

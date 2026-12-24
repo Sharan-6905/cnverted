@@ -4,7 +4,7 @@ export const SITE_URL = "https://www.cnvrted.com";
 export const SITE_TITLE = "Cnvrted Private Limited";
 export const SITE_DESCRIPTION =
   "Cnvrted Private Limited is a software company in Bengaluru, India, and the company behind Memularity.";
-export const SOCIAL_IMAGE = { url: "/cnvrted-logo.png", width: 512, height: 361, alt: "Cnvrted" };
+export const SOCIAL_IMAGE = { url: "/favicon.png", width: 256, height: 256, alt: "Cnvrted" };
 
 export function absoluteUrl(path: string) {
   return new URL(path, SITE_URL).toString();

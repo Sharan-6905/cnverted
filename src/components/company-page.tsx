@@ -23,7 +23,7 @@ export function CompanyPage({ children }: { children: React.ReactNode }) {
       <header>
         <Link href="/" className="brand" aria-label="Cnvrted home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/cnvrted-logo.png" alt="" width={40} height={28} />
+          <img src="/crockedglass/logo-mark-color.webp" alt="" width={36} height={36} />
           <span>Cnvrted</span>
         </Link>
       </header>

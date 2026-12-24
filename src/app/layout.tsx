@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, SOCIAL_IMAGE } from "@/lib/seo";
-import { Raleway, Merriweather } from "next/font/google";
+import { Inter, Schoolbell } from "next/font/google";
 import "./globals.css";
 
-const raleway = Raleway({
-  variable: "--font-poppins",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
   preload: false,
 });
 
-// Editorial serif used for every heading site-wide.
-const merriweather = Merriweather({
-  variable: "--font-display",
+// The handwriting on every page.
+const hand = Schoolbell({
+  variable: "--font-hand",
   subsets: ["latin"],
-  weight: ["400", "700"],
-  style: "normal",
-  preload: false,
+  weight: "400",
 });
 
 // The CSP nonce is minted per request in Proxy, so pages have to render
@@ -69,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${raleway.variable} ${merriweather.variable}`}
+      className={`${inter.variable} ${hand.variable}`}
     >
       <body>
         {children}

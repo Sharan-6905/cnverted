@@ -1,23 +1,37 @@
-import { CompanyPage } from "@/components/company-page";
+import { COMPANY, CompanyPage } from "@/components/company-page";
+import { Ink } from "@/components/ink";
 
 export default function Home() {
   return (
     <CompanyPage>
-      <p className="tagline">We build software that gives AI a memory.</p>
-
-      <p className="intro">
-        <strong>Cnvrted Private Limited</strong> is a software company in Bengaluru,
-        India. We make products that help people and teams get more out of the AI
-        tools they already use.
+      <h1 className="sr-only">Cnvrted</h1>
+      <p>
+        <Ink>Hello,</Ink>
       </p>
-
-      <h2>Our products</h2>
-      <ul className="products">
-        <li>
-          <a href="https://memularity.com">Memularity</a>: one memory for all your AI
-          tools, so each one already knows your work and context.
-        </li>
-      </ul>
+      <p>
+        <Ink seed={3}>
+          Cnvrted was our first product, and 500+ of you signed up. We loved building it,
+          but we couldn’t see a clear road ahead.
+        </Ink>
+      </p>
+      <p>
+        <Ink seed={5}>So we took a pivot. Right now, the same team is building</Ink>{" "}
+        <a href="https://memularity.com">
+          <Ink seed={2}>Memularity,</Ink>
+        </a>{" "}
+        <Ink seed={8}>
+          a memory layer for your AI agents and LLMs. Thank you for being here early.
+        </Ink>
+      </p>
+      <p className="signed">
+        <Ink seed={4}>The Cnvrted team</Ink>
+      </p>
+      <p className="ps">
+        <Ink seed={1}>P.S. Write to us!</Ink>{" "}
+        <a href={`mailto:${COMPANY.email}`}>
+          <Ink seed={6}>{COMPANY.email}</Ink>
+        </a>
+      </p>
     </CompanyPage>
   );
 }

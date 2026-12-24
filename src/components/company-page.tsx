@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Ink } from "@/components/ink";
 
 export const COMPANY = {
   name: "Cnvrted Private Limited",
@@ -9,45 +10,46 @@ export const COMPANY = {
   ],
 };
 
-const FOOTER_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
-];
+type Photo = React.ComponentProps<"img"> & { alt: string };
 
-/** The one shell every page shares: logo, the page's text, then the footer. */
-export function CompanyPage({ children }: { children: React.ReactNode }) {
+export const CARD: Photo = {
+  src: "/cnvrted-card.webp",
+  srcSet: "/cnvrted-card-384.webp 384w, /cnvrted-card.webp 768w",
+  sizes: "(max-width: 700px) 20vh, 34vw",
+  alt: "Two hands holding up a printed Cnvrted Pvt. Ltd. card on a street at night",
+  width: 768,
+  height: 1024,
+};
+
+/** The one shell every page shares: a handwritten note beside a photo. */
+export function CompanyPage({
+  children,
+  photo = CARD,
+}: {
+  children: React.ReactNode;
+  photo?: Photo;
+}) {
   return (
-    <div className="site">
-      <header>
-        <Link href="/" className="brand" aria-label="Cnvrted home">
+    <div className="sheet">
+      <main>
+        <div className="letter">{children}</div>
+        <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/crockedglass/logo-mark-color.webp" alt="" width={36} height={36} />
-          <span>Cnvrted</span>
-        </Link>
-      </header>
-
-      <main>{children}</main>
+          <img fetchPriority="high" {...photo} alt={photo.alt} />
+          <figcaption>
+            <Ink seed={7}>Building tech around the frontier</Ink>
+          </figcaption>
+        </figure>
+      </main>
 
       <footer>
-        <nav aria-label="Footer">
-          {FOOTER_LINKS.map((link, i) => (
-            <span key={link.href}>
-              {i > 0 && <span className="dot" aria-hidden="true">•</span>}
-              <Link href={link.href}>{link.label}</Link>
-            </span>
-          ))}
-        </nav>
-        <p>
-          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-        </p>
         <address>
-          <strong>{COMPANY.name}</strong>
+          {COMPANY.name}
           {COMPANY.address.map((line) => (
             <span key={line}>{line}</span>
           ))}
         </address>
+        <Link href="/contact">Contact</Link>
       </footer>
     </div>
   );

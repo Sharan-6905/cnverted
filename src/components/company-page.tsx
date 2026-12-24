@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Address } from "@/components/address";
 import { Ink } from "@/components/ink";
 
 export const COMPANY = {
@@ -36,12 +37,7 @@ export function Sheet({ children }: { children: React.ReactNode }) {
     <div className="sheet">
       {children}
       <footer>
-        <address>
-          {COMPANY.name}
-          {COMPANY.address.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </address>
+        <Address name={COMPANY.name} lines={COMPANY.address} />
         <nav>
           <Link href="/contact">Contact</Link>
           <Link href="/scrapbook">Scrapbook</Link>

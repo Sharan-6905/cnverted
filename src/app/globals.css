@@ -139,7 +139,43 @@ footer {
   padding: 0 var(--side) 1.75rem;
 }
 address { font-style: normal; }
-address span { display: block; }
+address button {
+  margin: -0.5rem;
+  margin-left: -0.35rem;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+}
+address button:focus-visible { outline: 2px solid var(--link); outline-offset: -4px; }
+
+/* both addresses share one spot, so swapping them moves nothing */
+.where { display: grid; }
+.where > * { grid-area: 1 / 1; }
+.official { transition: opacity 0.2s; }
+.official > span { display: block; }
+.official > span > span {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+.actual {
+  align-self: center;
+  font: 1rem/1.2 var(--font-hand), "Comic Sans MS", cursive;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+.open .official { opacity: 0; transition-delay: 0.45s; }
+.open .official > span > span { background-size: 100% 1px; }
+.open .actual { visibility: visible; opacity: 1; transition-delay: 0.6s; }
+@media (hover: hover) {
+  address:has(button:hover) .official { opacity: 0; transition-delay: 0.45s; }
+  address:has(button:hover) .official > span > span { background-size: 100% 1px; }
+  address:has(button:hover) .actual { visibility: visible; opacity: 1; transition-delay: 0.6s; }
+}
 footer nav { display: grid; gap: 0.25rem; text-align: right; }
 
 .sr-only {
@@ -189,5 +225,5 @@ footer nav { display: grid; gap: 0.25rem; text-align: right; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collage li { transition: none; }
+  .collage li, .where * { transition: none !important; }
 }

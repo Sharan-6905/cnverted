@@ -20,14 +20,25 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   async redirects() {
+    // The product site that lived here closed in December 2026. Its old pages
+    // (and any links or search results pointing at them) land on the one-pager.
+    const OLD_SECTIONS = [
+      "blog", "blogs", "book-demo", "careers", "case-studies", "creators",
+      "customers", "early-access", "help-center", "join-slack", "learn",
+      "new-home", "og-preview", "pricing", "product",
+      "refund-policy", "why-cnvrted",
+    ];
     return [
-      // Legacy URLs still present in Google's index.
       { source: "/about.html", destination: "/about", permanent: true },
-      { source: "/blog", destination: "/blogs", permanent: true },
       { source: "/favicon.svg", destination: "/favicon.png", permanent: true },
-      { source: "/why-cnvrted", destination: "/", permanent: true },
-      // the 2026 homepage was previewed here before it replaced "/"
-      { source: "/new-home", destination: "/", permanent: true },
+      { source: "/data-deletion", destination: "/privacy", permanent: true },
+      // /memory was a Memularity teaser; send it to the real thing
+      { source: "/memory", destination: "https://memularity.com", permanent: false },
+      { source: "/memory/:path*", destination: "https://memularity.com", permanent: false },
+      ...OLD_SECTIONS.flatMap((section) => [
+        { source: `/${section}`, destination: "/", permanent: true },
+        { source: `/${section}/:path*`, destination: "/", permanent: true },
+      ]),
     ];
   },
   images: {
@@ -54,14 +65,6 @@ const nextConfig: NextConfig = {
       {
         source: "/downloads/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-      },
-      {
-        // form endpoints should never sit in a shared or browser cache
-        source: "/api/:path*",
-        headers: [
-          ...SECURITY_HEADERS,
-          { key: "Cache-Control", value: "no-store" },
-        ],
       },
     ];
   },

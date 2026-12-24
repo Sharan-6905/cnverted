@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, DEFAULT_SOCIAL_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, SOCIAL_IMAGE } from "@/lib/seo";
 import { Raleway, Merriweather } from "next/font/google";
-import { StructuredData } from "@/components/structured-data";
-import { Clarity } from "@/components/clarity";
 import "./globals.css";
 
 const raleway = Raleway({
@@ -60,15 +58,9 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_SOCIAL_IMAGE],
+    images: [SOCIAL_IMAGE],
   },
-  twitter: {
-    card: "summary_large_image",
-    site: "@cnvrted",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [{ url: DEFAULT_SOCIAL_IMAGE.url, alt: DEFAULT_SOCIAL_IMAGE.alt }],
-  },
+  twitter: { card: "summary", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
 export default function RootLayout({
@@ -77,12 +69,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${raleway.variable} ${merriweather.variable} h-full`}
+      className={`${raleway.variable} ${merriweather.variable}`}
     >
-      <body className="min-h-full">
-        <StructuredData />
+      <body>
         {children}
-        <Clarity />
       </body>
     </html>
   );

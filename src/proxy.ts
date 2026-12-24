@@ -6,8 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * The nonce is handed to Next through the *request* headers so the framework
  * stamps it onto its own inline bootstrap during render, and echoed on the
  * response so the browser enforces it. `strict-dynamic` then lets those trusted
- * scripts pull in the rest — the route chunks, and the cal.com embed loader that
- * CalEmbed appends at runtime — without keeping a host allowlist in step.
+ * scripts pull in the route chunks without keeping a host allowlist in step.
  *
  * `style-src` still needs 'unsafe-inline': nonces do not apply to inline style
  * *attributes*, and the app sets `style={{ ... }}` on layout-critical elements
@@ -15,31 +14,21 @@ import { NextResponse, type NextRequest } from "next/server";
  * weaker sink than scripts, which is where the nonce is doing real work.
  */
 function buildCsp(nonce: string, isDev: boolean) {
-  const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-
   return [
     `default-src 'self'`,
     // dev needs eval for the HMR runtime; production never gets it
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     `style-src 'self' 'unsafe-inline'`,
-    // Clarity (components/clarity.tsx) beacons to *.clarity.ms and c.bing.com
-    `img-src 'self' blob: data: https://api.producthunt.com https://cal.com https://app.cal.com https://*.clarity.ms https://c.bing.com`,
+    `img-src 'self' data:`,
     `font-src 'self' data:`,
-    // next/font self-hosts, so the third parties here are supabase, cal, and the
-    // public understand-website endpoint the homepage widget calls from the browser
-    `connect-src 'self' ${supabase} https://cal.com https://app.cal.com https://api.cnvrted.com https://*.clarity.ms${isDev ? " ws: http://localhost:*" : ""}`,
-    // youtube-nocookie serves the homepage Short; it redirects playback
-    // requests to www.youtube.com, so both origins have to be allowed
-    // instagram: the reel player /creators opens in a lightbox (iframe only, no script)
-    `frame-src 'self' https://cal.com https://app.cal.com https://calendly.com https://www.youtube-nocookie.com https://www.youtube.com https://www.instagram.com`,
+    `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}`,
+    `frame-src 'none'`,
     `frame-ancestors 'none'`,
     `form-action 'self'`,
     `base-uri 'self'`,
     `object-src 'none'`,
     `upgrade-insecure-requests`,
-  ]
-    .join("; ")
-    .replace(/\s{2,}/g, " ");
+  ].join("; ");
 }
 
 export function proxy(request: NextRequest) {

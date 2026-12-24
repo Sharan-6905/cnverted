@@ -30,7 +30,28 @@ export const LAKE: Photo = {
   height: 768,
 };
 
-/** The one shell every page shares: a handwritten note beside a photo. */
+/** The paper every page is written on, with the footer at the bottom. */
+export function Sheet({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="sheet">
+      {children}
+      <footer>
+        <address>
+          {COMPANY.name}
+          {COMPANY.address.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </address>
+        <nav>
+          <Link href="/contact">Contact</Link>
+          <Link href="/scrapbook">Scrapbook</Link>
+        </nav>
+      </footer>
+    </div>
+  );
+}
+
+/** A handwritten note beside a photo. */
 export function CompanyPage({
   children,
   photo = CARD,
@@ -39,7 +60,7 @@ export function CompanyPage({
   photo?: Photo;
 }) {
   return (
-    <div className="sheet">
+    <Sheet>
       <main>
         <div className="letter">{children}</div>
         <figure>
@@ -50,16 +71,6 @@ export function CompanyPage({
           </figcaption>
         </figure>
       </main>
-
-      <footer>
-        <address>
-          {COMPANY.name}
-          {COMPANY.address.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </address>
-        <Link href="/contact">Contact</Link>
-      </footer>
-    </div>
+    </Sheet>
   );
 }

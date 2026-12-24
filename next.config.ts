@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
     // The product site that lived here closed in December 2026. Its old pages
     // (and any links or search results pointing at them) land on the one-pager.
     const OLD_SECTIONS = [
-      "blog", "blogs", "book-demo", "careers", "case-studies", "creators",
+      "blog", "blogs", "book-demo", "careers", "case-studies",
       "customers", "early-access", "help-center", "join-slack", "learn",
       "new-home", "og-preview", "pricing", "product",
       "refund-policy", "why-cnvrted",

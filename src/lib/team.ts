@@ -5,6 +5,8 @@ export type Person = {
   role: string;
   /** Another spelling people search for. */
   alsoKnownAs?: string;
+  /** Facts and other profiles that tell search engines which person this is. */
+  about?: { description: string; knowsAbout: string[]; profiles: string[] };
   /** Has left: name and role are struck through. */
   left?: boolean;
   /** Their own page. Found through search only: nothing on the site links to it. */
@@ -26,6 +28,18 @@ export const DHRUV: Founder = {
   role: "co-founder & CEO",
   page: "/dhruv-pradeep",
   email: "dhruv@cnvrted.com",
+  about: {
+    description:
+      "Dhruv Pradeep is a founder from Bengaluru, India. He is the co-founder and CEO of Cnvrted, the company building Memularity, and the author of What I Think Blog.",
+    knowsAbout: ["Startups", "Artificial intelligence", "AI agents", "Marketing"],
+    profiles: [
+      "https://whatithink.blog/dhruv-pradeep/",
+      "https://github.com/dhruvmorphic-eng",
+      "https://medium.com/@dhruvpradeep",
+      "https://www.instagram.com/dhruvprad/",
+      "https://www.crunchbase.com/person/dhruv-pradeep",
+    ],
+  },
   links: [
     linkedin("dhruvprad"),
     x("dhruvprad"),

@@ -18,7 +18,7 @@ const PHOTO = {
   src: "/kailas-krsna.webp",
   srcSet: "/kailas-krsna-480.webp 480w, /kailas-krsna.webp 632w",
   sizes: "(max-width: 700px) 20vh, 34vw",
-  alt: "Kailas Krsna drawing a plan on a whiteboard",
+  alt: "Kailas Krsna, co-founder and CTO of Cnvrted, drawing a plan on a whiteboard",
   width: 632,
   height: 790,
 };

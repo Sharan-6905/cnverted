@@ -7,7 +7,7 @@ export function Signature({ person }: { person: Founder }) {
   return (
     <>
       <p className="signed founder">
-        <Ink seed={1}>{`${person.name}, ${person.role}`}</Ink>
+        <Ink seed={1}>{`${person.fullName ?? person.name}, ${person.role}`}</Ink>
       </p>
       <ul className="people">
         <li>

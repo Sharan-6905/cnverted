@@ -31,7 +31,12 @@ export function personSchema(person: Person) {
     ...(person.alsoKnownAs && { alternateName: person.alsoKnownAs }),
     jobTitle: person.role,
     worksFor: ORGANIZATION,
-    sameAs: person.links.map((link) => link.href),
+    ...(person.about && {
+      description: person.about.description,
+      knowsAbout: person.about.knowsAbout,
+      homeLocation: { "@type": "Place", name: "Bengaluru, India" },
+    }),
+    sameAs: [...person.links.map((link) => link.href), ...(person.about?.profiles ?? [])],
   };
 }
 

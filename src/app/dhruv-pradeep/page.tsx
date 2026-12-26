@@ -18,7 +18,7 @@ const PHOTO = {
   src: "/dhruv-pradeep.webp",
   srcSet: "/dhruv-pradeep-480.webp 480w, /dhruv-pradeep.webp 960w",
   sizes: "(max-width: 700px) 20vh, 34vw",
-  alt: "Dhruv Pradeep smiling with arms crossed, outside a glass building",
+  alt: "Dhruv Pradeep, co-founder and CEO of Cnvrted, smiling with arms crossed",
   width: 960,
   height: 1200,
 };

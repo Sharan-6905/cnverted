@@ -51,6 +51,7 @@ main {
 a .word { text-decoration: underline; text-decoration-thickness: 1px; }
 .letter p:nth-of-type(even) { padding-left: 0.5em; }
 .letter p.signed { margin-top: 0.4em; padding-left: 52%; }
+.letter p.founder { padding-left: 34%; }
 .letter p.ps { padding-left: 20%; }
 
 .people { list-style: none; padding: 0 0 0 0.5em; display: grid; gap: 0.35em; }
@@ -218,7 +219,7 @@ footer nav { display: grid; gap: 0.25rem; text-align: right; }
   }
   .letter { flex: none; }
   .letter p.signed { padding-left: 45%; }
-  .letter p.founder { padding-left: 30%; }
+  .letter p.founder { padding-left: 6%; }
   .letter p.ps { padding-left: 6%; }
   figure { display: flex; align-items: flex-end; gap: 1rem; }
   figure img { max-width: 60vw; max-height: 25vh; }

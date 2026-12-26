@@ -22,6 +22,11 @@ const ORGANIZATION = { "@id": `${SITE_URL}/#organization` };
 export function personSchema(person: Person) {
   return {
     "@type": "Person",
+    ...(person.page && {
+      "@id": `${absoluteUrl(person.page)}#person`,
+      url: absoluteUrl(person.page),
+      image: absoluteUrl(`${person.page}.webp`),
+    }),
     name: person.fullName ?? person.name,
     jobTitle: person.role,
     worksFor: ORGANIZATION,

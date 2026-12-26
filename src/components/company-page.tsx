@@ -51,17 +51,22 @@ export function Sheet({ children }: { children: React.ReactNode }) {
 export function CompanyPage({
   children,
   photo = CARD,
+  collage,
 }: {
   children: React.ReactNode;
   photo?: Photo;
+  /** Several photos in place of the one. */
+  collage?: React.ReactNode;
 }) {
   return (
     <Sheet>
       <main>
         <div className="letter">{children}</div>
         <figure>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" {...photo} alt={photo.alt} />
+          {collage ?? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img fetchPriority="high" {...photo} alt={photo.alt} />
+          )}
           <figcaption>
             <Ink seed={7}>Building tech around the frontier</Ink>
           </figcaption>

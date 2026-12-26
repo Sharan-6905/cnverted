@@ -73,7 +73,7 @@ figure { flex: none; }
 figure img { display: block; width: auto; height: auto; max-width: 34vw; max-height: 62vh; }
 figcaption { margin-top: 0.6em; font-size: 0.8em; text-align: center; }
 
-/* ---- creators: the one page that scrolls ---- */
+/* ---- creators ---- */
 
 main.book { display: block; padding-block: clamp(2rem, 9vh, 5rem) 4rem; }
 .book h1, .book h2 { font-weight: 400; }
@@ -82,7 +82,9 @@ main.book { display: block; padding-block: clamp(2rem, 9vh, 5rem) 4rem; }
 .book ul { list-style: none; padding: 0; display: grid; gap: 2rem clamp(1.25rem, 3vw, 2.5rem); }
 
 /* cut-outs laid over each other. x, y and w are hundredths of the collage's width */
-.book .collage {
+ul.collage {
+  list-style: none;
+  padding: 0;
   position: relative;
   display: block;
   container-type: inline-size;
@@ -97,7 +99,7 @@ main.book { display: block; padding-block: clamp(2rem, 9vh, 5rem) 4rem; }
   transform: rotate(var(--tilt));
   transition: transform 0.2s;
 }
-.collage li:hover, .collage li:focus-within { z-index: 1; transform: scale(1.04); }
+.collage li:hover, .collage li:focus-within { z-index: 2; transform: scale(1.04); }
 .collage a { display: block; }
 .collage img {
   display: block;
@@ -127,6 +129,22 @@ main.book { display: block; padding-block: clamp(2rem, 9vh, 5rem) 4rem; }
 .collage li:nth-child(5) { --x: 52; --y: 35; --w: 17; --tilt: 2.5deg; }
 .collage li:nth-child(6) { --x: 69; --y: 28; --w: 15; --tilt: -2.5deg; }
 .collage li:nth-child(7) { --x: 85; --y: 30; --w: 14; --tilt: 1.5deg; }
+
+/* the team's photos, small enough to share one screen with their names */
+main:has(.wall) { gap: 3rem; padding-block: 1rem; }
+ul.wall { width: min(43vw, 70svh, 36rem); aspect-ratio: 100 / 98; margin: 0; }
+.wall img { max-width: none; max-height: none; border-width: 3px; }
+.wall li:hover:hover { transform: scale(1.7); z-index: 2; }
+.wall li:nth-child(-n + 2):hover:hover { transform: scale(1.25); }
+.wall li:nth-child(1) { --x: 0; --y: 1; --w: 48; --tilt: -2deg; }
+.wall li:nth-child(2) { --x: 46; --y: 0; --w: 53; --tilt: 1.5deg; }
+.wall li:nth-child(3) { --x: 0; --y: 35; --w: 26; --tilt: 1.5deg; z-index: 1; }
+.wall li:nth-child(4) { --x: 25; --y: 37; --w: 25; --tilt: -2deg; }
+.wall li:nth-child(5) { --x: 49; --y: 35; --w: 26; --tilt: 1deg; }
+.wall li:nth-child(6) { --x: 73; --y: 37; --w: 26; --tilt: -1.5deg; }
+.wall li:nth-child(7) { --x: 10; --y: 65; --w: 25; --tilt: -2.5deg; z-index: 1; }
+.wall li:nth-child(8) { --x: 36; --y: 66; --w: 24; --tilt: 1.5deg; }
+.wall li:nth-child(9) { --x: 61; --y: 64; --w: 25; --tilt: 2.5deg; }
 
 .notes { grid-template-columns: repeat(2, 1fr); }
 .notes blockquote { margin-bottom: 0.3em; }
@@ -200,12 +218,13 @@ footer nav { display: grid; gap: 0.25rem; text-align: right; }
   }
   .letter { flex: none; }
   .letter p.signed { padding-left: 45%; }
+  .letter p.founder { padding-left: 30%; }
   .letter p.ps { padding-left: 6%; }
   figure { display: flex; align-items: flex-end; gap: 1rem; }
   figure img { max-width: 60vw; max-height: 25vh; }
   figcaption { margin: 0; max-width: 8em; font-size: 1em; text-align: left; }
   footer { gap: 0.75rem; }
-  .book .collage { aspect-ratio: 100 / 354; }
+  ul.collage { aspect-ratio: 100 / 354; }
   .collage li:nth-child(3) .slip { left: -3%; }
   .collage li:nth-child(1) { --x: 0; --y: 0; --w: 62; --tilt: -2deg; }
   .collage li:nth-child(2) { --x: 46; --y: 72; --w: 54; --tilt: 1.5deg; }
@@ -214,6 +233,18 @@ footer nav { display: grid; gap: 0.25rem; text-align: right; }
   .collage li:nth-child(5) { --x: 3; --y: 208; --w: 46; --tilt: -2deg; }
   .collage li:nth-child(6) { --x: 52; --y: 218; --w: 42; --tilt: 2deg; }
   .collage li:nth-child(7) { --x: 29; --y: 284; --w: 38; --tilt: -1.5deg; }
+  main:has(.wall) { gap: 1.25rem; }
+  ul.wall { width: 100%; aspect-ratio: 100 / 61; }
+  .wall + figcaption { display: none; }
+  .wall li:nth-child(1) { --x: 0; --y: 0; --w: 39; --tilt: -2deg; }
+  .wall li:nth-child(2) { --x: 37; --y: 1; --w: 42; --tilt: 1.5deg; }
+  .wall li:nth-child(3) { --x: 78; --y: 0; --w: 23; --tilt: -1.5deg; }
+  .wall li:nth-child(4) { --x: 0; --y: 30; --w: 21; --tilt: 1.5deg; }
+  .wall li:nth-child(5) { --x: 16; --y: 32; --w: 21; --tilt: -2deg; }
+  .wall li:nth-child(6) { --x: 32; --y: 31; --w: 21; --tilt: 1.5deg; }
+  .wall li:nth-child(7) { --x: 48; --y: 32; --w: 21; --tilt: -1.5deg; }
+  .wall li:nth-child(8) { --x: 64; --y: 30; --w: 21; --tilt: 2deg; }
+  .wall li:nth-child(9) { --x: 79; --y: 32; --w: 21; --tilt: -2deg; }
   .notes { grid-template-columns: 1fr; }
 }
 

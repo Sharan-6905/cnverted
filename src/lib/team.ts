@@ -5,6 +5,8 @@ export type Person = {
   role: string;
   /** Has left: name and role are struck through. */
   left?: boolean;
+  /** Their own page on this site. */
+  page?: string;
   links: { label: string; href: string }[];
 };
 
@@ -14,26 +16,31 @@ const linkedin = (id: string) => ({
 });
 const x = (handle: string) => ({ label: "X", href: `https://x.com/${handle}` });
 
-export const FOUNDERS: (Person & { email: string })[] = [
-  {
-    name: "Dhruv",
-    fullName: "Dhruv Pradeep",
-    role: "co-founder & CEO",
-    email: "dhruv@cnvrted.com",
-    links: [
-      linkedin("dhruvprad"),
-      x("dhruvprad"),
-      { label: "Website", href: "https://dhruvpradeep.in/" },
-    ],
-  },
-  {
-    name: "Kailas",
-    fullName: "Kailas Krsna",
-    role: "co-founder & CTO",
-    email: "kailas@cnvrted.com",
-    links: [linkedin("kailaskrsna"), x("kailaskrsna")],
-  },
-];
+export type Founder = Person & { email: string };
+
+export const DHRUV: Founder = {
+  name: "Dhruv",
+  fullName: "Dhruv Pradeep",
+  role: "co-founder & CEO",
+  page: "/dhruv-pradeep",
+  email: "dhruv@cnvrted.com",
+  links: [
+    linkedin("dhruvprad"),
+    x("dhruvprad"),
+    { label: "Website", href: "https://dhruvpradeep.in/" },
+  ],
+};
+
+export const KAILAS: Founder = {
+  name: "Kailas",
+  fullName: "Kailas Krsna",
+  role: "co-founder & CTO",
+  page: "/kailas-krsna",
+  email: "kailas@cnvrted.com",
+  links: [linkedin("kailaskrsna"), x("kailaskrsna")],
+};
+
+export const FOUNDERS = [DHRUV, KAILAS];
 
 export const TEAM: Person[] = [
   ...FOUNDERS,

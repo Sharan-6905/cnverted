@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CREATORS } from "@/lib/creators";
+import { MOMENTS } from "@/lib/moments";
 import { absoluteUrl } from "@/lib/seo";
 
 /**
@@ -9,7 +10,13 @@ import { absoluteUrl } from "@/lib/seo";
  */
 const PAGES: { path: string; updated: string; images: string[] }[] = [
   { path: "/", updated: "2026-12-26", images: ["/cnvrted-card.webp"] },
-  { path: "/team", updated: "2026-12-26", images: ["/team.webp"] },
+  {
+    path: "/team",
+    updated: "2026-12-26",
+    images: MOMENTS.map((photo) => photo.src),
+  },
+  { path: "/dhruv-pradeep", updated: "2026-12-26", images: ["/dhruv-pradeep.webp"] },
+  { path: "/kailas-krsna", updated: "2026-12-26", images: ["/kailas-krsna.webp"] },
   { path: "/contact", updated: "2026-12-26", images: ["/lake.webp"] },
   { path: "/scrapbook", updated: "2026-12-26", images: ["/meeting-room.webp"] },
   {

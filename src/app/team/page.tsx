@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
 import { Breadcrumbs } from "@/components/json-ld";
 import { PersonLinks } from "@/components/person-links";
 import { pageMetadata } from "@/lib/seo";
+import { MOMENTS } from "@/lib/moments";
 import { TEAM } from "@/lib/team";
 
 export const metadata = pageMetadata({
@@ -12,18 +14,20 @@ export const metadata = pageMetadata({
   path: "/team",
 });
 
-const PHOTO = {
-  src: "/team.webp",
-  srcSet: "/team-640.webp 640w, /team.webp 1024w",
-  sizes: "(max-width: 700px) 60vw, 34vw",
-  alt: "Four of the Cnvrted team smiling around a meeting table covered in laptops",
-  width: 1024,
-  height: 768,
-};
+const collage = (
+  <ul className="collage wall">
+    {MOMENTS.map((photo) => (
+      <li key={photo.src}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img {...photo} alt={photo.alt} />
+      </li>
+    ))}
+  </ul>
+);
 
 export default function Team() {
   return (
-    <CompanyPage photo={PHOTO}>
+    <CompanyPage collage={collage}>
       <Breadcrumbs trail={[["Team", "/team"]]} />
       <h1>
         <Ink seed={3}>The team</Ink>
@@ -34,7 +38,16 @@ export default function Team() {
           return (
             <li key={person.name}>
               <Label>
-                <Ink seed={i * 3}>{`${person.name}, ${person.role}`}</Ink>
+                {person.page ? (
+                  <>
+                    <Link href={person.page}>
+                      <Ink seed={i * 3}>{person.name}</Ink>
+                    </Link>
+                    <Ink seed={i * 3 + 1}>{`, ${person.role}`}</Ink>
+                  </>
+                ) : (
+                  <Ink seed={i * 3}>{`${person.name}, ${person.role}`}</Ink>
+                )}
               </Label>
               <PersonLinks person={person} seed={i} />
             </li>

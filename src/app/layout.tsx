@@ -50,15 +50,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico?v=20261011",
     apple: { url: "/apple-touch-icon-brand.png", sizes: "180x180", type: "image/png" },
   },
-  openGraph: {
-    type: "website",
-    siteName: "Cnvrted",
-    url: SITE_URL,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [SOCIAL_IMAGE],
-  },
-  twitter: { card: "summary", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  // titles, descriptions and share pictures come from each page: see lib/seo.ts
+  openGraph: { siteName: "Cnvrted", images: [SOCIAL_IMAGE] },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

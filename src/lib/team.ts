@@ -1,5 +1,7 @@
 export type Person = {
   name: string;
+  /** For search engines, where the page only says the first name. */
+  fullName?: string;
   role: string;
   /** Has left: name and role are struck through. */
   left?: boolean;
@@ -15,6 +17,7 @@ const x = (handle: string) => ({ label: "X", href: `https://x.com/${handle}` });
 export const FOUNDERS: (Person & { email: string })[] = [
   {
     name: "Dhruv",
+    fullName: "Dhruv Pradeep",
     role: "co-founder & CEO",
     email: "dhruv@cnvrted.com",
     links: [
@@ -25,6 +28,7 @@ export const FOUNDERS: (Person & { email: string })[] = [
   },
   {
     name: "Kailas",
+    fullName: "Kailas Krsna",
     role: "co-founder & CTO",
     email: "kailas@cnvrted.com",
     links: [linkedin("kailaskrsna"), x("kailaskrsna")],

@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://www.cnvrted.com";
-export const SITE_TITLE = "Cnvrted Private Limited";
+export const SITE_TITLE = "Cnvrted | The Company Behind Memularity";
 export const SITE_DESCRIPTION =
-  "Cnvrted Private Limited is a software company in Bengaluru, India, and the company behind Memularity.";
-export const SOCIAL_IMAGE = { url: "/favicon.png", width: 256, height: 256, alt: "Cnvrted" };
+  "Cnvrted Private Limited is a Bengaluru startup building tech around the frontier. The team behind Cnvrted AI now makes Memularity, a memory layer for AI agents.";
+
+/** The picture WhatsApp, LinkedIn, X and Slack show beside a link. */
+export const SOCIAL_IMAGE = {
+  url: "/cnvrted-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Cnvrted: building tech around the frontier, now making Memularity",
+};
 
 export function absoluteUrl(path: string) {
   return new URL(path, SITE_URL).toString();
@@ -32,6 +39,6 @@ export function pageMetadata({
       description,
       images: [SOCIAL_IMAGE],
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [SOCIAL_IMAGE] },
   };
 }

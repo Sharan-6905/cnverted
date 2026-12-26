@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
+import { Breadcrumbs } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Scrapbook | Cnvrted",
+  title: "Cnvrted Scrapbook | Things We Kept Along the Way",
   description:
-    "Things we kept from building Cnvrted, starting with the creators who helped it grow.",
+    "Photos, people and moments from building Cnvrted, a Bengaluru startup now making Memularity. It starts with the creators who helped Cnvrted grow.",
   path: "/scrapbook",
 });
 
@@ -14,7 +15,7 @@ const PHOTO = {
   src: "/meeting-room.webp",
   srcSet: "/meeting-room-640.webp 640w, /meeting-room.webp 1120w",
   sizes: "(max-width: 700px) 60vw, 34vw",
-  alt: "Two people working at laptops in a small meeting room, in front of a big screen",
+  alt: "Two of the Cnvrted team working at laptops in a small meeting room, in front of a big screen",
   width: 1120,
   height: 630,
 };
@@ -25,6 +26,7 @@ const PAGES = [{ name: "Creators", about: "who helped Cnvrted grow", href: "/cre
 export default function Scrapbook() {
   return (
     <CompanyPage photo={PHOTO}>
+      <Breadcrumbs trail={[["Scrapbook", "/scrapbook"]]} />
       <h1>
         <Ink seed={2}>Scrapbook</Ink>
       </h1>

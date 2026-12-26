@@ -29,16 +29,16 @@ const nextConfig: NextConfig = {
       "refund-policy", "why-cnvrted",
     ];
     return [
-      { source: "/about.html", destination: "/", permanent: false },
-      { source: "/about", destination: "/", permanent: false },
+      { source: "/about.html", destination: "/", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
       { source: "/favicon.svg", destination: "/favicon.png", permanent: true },
       // Contact has the email for old account data and policy questions
       { source: "/data-deletion", destination: "/contact", permanent: false },
       { source: "/privacy", destination: "/contact", permanent: false },
       { source: "/terms", destination: "/contact", permanent: false },
       // /memory was a Memularity teaser; send it to the real thing
-      { source: "/memory", destination: "https://memularity.com", permanent: false },
-      { source: "/memory/:path*", destination: "https://memularity.com", permanent: false },
+      { source: "/memory", destination: "https://memularity.com", permanent: true },
+      { source: "/memory/:path*", destination: "https://memularity.com", permanent: true },
       ...OLD_SECTIONS.flatMap((section) => [
         { source: `/${section}`, destination: "/", permanent: true },
         { source: `/${section}/:path*`, destination: "/", permanent: true },

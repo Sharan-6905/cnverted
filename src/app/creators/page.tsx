@@ -1,20 +1,25 @@
 import { Sheet } from "@/components/company-page";
 import { Ink } from "@/components/ink";
-import { Breadcrumbs } from "@/components/json-ld";
+import { PageSchema } from "@/components/json-ld";
 import { CREATORS, POSTS } from "@/lib/creators";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: "Cnvrted Creators | Reels & Posts About Cnvrted AI",
   description:
     "Watch the Instagram reels and read the LinkedIn and X posts creators made about Cnvrted AI, from finding high-intent B2B leads to hot leads on WhatsApp.",
   path: "/creators",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 export default function Creators() {
   return (
     <Sheet>
-      <Breadcrumbs
+      <PageSchema
+        page={PAGE}
+        type="CollectionPage"
+        photos={CREATORS.map((creator) => creator.cover)}
         trail={[
           ["Scrapbook", "/scrapbook"],
           ["Creators", "/creators"],

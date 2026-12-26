@@ -18,15 +18,9 @@ export function absoluteUrl(path: string) {
 }
 
 /** Keep search snippets, canonical URLs and social previews in sync per page. */
-export function pageMetadata({
-  title,
-  description,
-  path,
-}: {
-  title: string;
-  description: string;
-  path: string;
-}): Metadata {
+export type PageInfo = { title: string; description: string; path: string };
+
+export function pageMetadata({ title, description, path }: PageInfo): Metadata {
   return {
     title,
     description,

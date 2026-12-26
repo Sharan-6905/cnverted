@@ -3,9 +3,11 @@ export type Person = {
   /** For search engines, where the page only says the first name. */
   fullName?: string;
   role: string;
+  /** Another spelling people search for. */
+  alsoKnownAs?: string;
   /** Has left: name and role are struck through. */
   left?: boolean;
-  /** Their own page on this site. */
+  /** Their own page. Found through search only: nothing on the site links to it. */
   page?: string;
   links: { label: string; href: string }[];
 };
@@ -34,6 +36,7 @@ export const DHRUV: Founder = {
 export const KAILAS: Founder = {
   name: "Kailas",
   fullName: "Kailas Krsna",
+  alsoKnownAs: "Kailas Krishna",
   role: "co-founder & CTO",
   page: "/kailas-krsna",
   email: "kailas@cnvrted.com",

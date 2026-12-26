@@ -1,19 +1,22 @@
 import Link from "next/link";
-import { COMPANY, CompanyPage } from "@/components/company-page";
+import { CARD, COMPANY, CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
-import { COMPANY_SCHEMA, JsonLd } from "@/components/json-ld";
+import { COMPANY_SCHEMA, JsonLd, PageSchema } from "@/components/json-ld";
 import { pageMetadata, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 export default function Home() {
   return (
     <CompanyPage>
       <JsonLd data={COMPANY_SCHEMA} />
+      <PageSchema page={PAGE} photos={[CARD]} />
       <h1 className="sr-only">Cnvrted</h1>
       <p>
         <Ink>Hello,</Ink>

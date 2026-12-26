@@ -1,21 +1,28 @@
 import { COMPANY, CompanyPage, LAKE } from "@/components/company-page";
 import { Ink } from "@/components/ink";
-import { Breadcrumbs } from "@/components/json-ld";
+import { PageSchema } from "@/components/json-ld";
 import { PersonLinks } from "@/components/person-links";
 import { pageMetadata } from "@/lib/seo";
 import { FOUNDERS } from "@/lib/team";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: "Contact Cnvrted | Email, Founders & Address",
   description:
     "Email Cnvrted at work@cnvrted.com, reach co-founders Dhruv Pradeep and Kailas Krsna directly, or write to our registered address in Bengaluru, India.",
   path: "/contact",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 export default function Contact() {
   return (
     <CompanyPage photo={LAKE}>
-      <Breadcrumbs trail={[["Contact", "/contact"]]} />
+      <PageSchema
+        page={PAGE}
+        type="ContactPage"
+        photos={[LAKE]}
+        trail={[["Contact", "/contact"]]}
+      />
       <h1 className="sr-only">Contact</h1>
       <p>
         <Ink>Email us at</Ink>{" "}

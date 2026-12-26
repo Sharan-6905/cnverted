@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
-import { Breadcrumbs } from "@/components/json-ld";
+import { PageSchema } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: "Cnvrted Scrapbook | Things We Kept Along the Way",
   description:
     "Photos, people and moments from building Cnvrted, a Bengaluru startup now making Memularity. It starts with the creators who helped Cnvrted grow.",
   path: "/scrapbook",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const PHOTO = {
   src: "/meeting-room.webp",
@@ -26,7 +28,12 @@ const PAGES = [{ name: "Creators", about: "who helped Cnvrted grow", href: "/cre
 export default function Scrapbook() {
   return (
     <CompanyPage photo={PHOTO}>
-      <Breadcrumbs trail={[["Scrapbook", "/scrapbook"]]} />
+      <PageSchema
+        page={PAGE}
+        type="CollectionPage"
+        photos={[PHOTO]}
+        trail={[["Scrapbook", "/scrapbook"]]}
+      />
       <h1>
         <Ink seed={2}>Scrapbook</Ink>
       </h1>

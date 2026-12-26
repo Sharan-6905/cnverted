@@ -1,16 +1,18 @@
 import { CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
-import { Breadcrumbs, JsonLd, personSchema } from "@/components/json-ld";
+import { PageSchema, personSchema } from "@/components/json-ld";
 import { Signature } from "@/components/signature";
 import { pageMetadata } from "@/lib/seo";
 import { KAILAS } from "@/lib/team";
 
-export const metadata = pageMetadata({
-  title: "Kailas Krsna | Co-founder & CTO of Cnvrted",
+const PAGE = {
+  title: "Kailas Krsna (Kailas Krishna) | Co-founder & CTO, Cnvrted",
   description:
-    "Kailas Krsna is the co-founder and CTO of Cnvrted in Bengaluru. From RC planes to AI, now running the tech behind Memularity. Email, LinkedIn and X.",
+    "Kailas Krsna (also spelled Kailas Krishna) is the co-founder and CTO of Cnvrted in Bengaluru. From RC planes to AI, he runs the tech behind Memularity.",
   path: "/kailas-krsna",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const PHOTO = {
   src: "/kailas-krsna.webp",
@@ -24,12 +26,15 @@ const PHOTO = {
 export default function Kailas() {
   return (
     <CompanyPage photo={PHOTO}>
-      <JsonLd data={{ "@type": "ProfilePage", mainEntity: personSchema(KAILAS) }} />
-      <Breadcrumbs
+      <PageSchema
+        page={PAGE}
+        type="ProfilePage"
+        photos={[PHOTO]}
         trail={[
           ["Team", "/team"],
           ["Kailas Krsna", "/kailas-krsna"],
         ]}
+        more={{ mainEntity: personSchema(KAILAS) }}
       />
       <h1>
         <Ink seed={5}>Hello, I’m Kailas Krsna.</Ink>

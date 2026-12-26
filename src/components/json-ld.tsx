@@ -1,5 +1,5 @@
 import { COMPANY } from "@/components/company-page";
-import { absoluteUrl, SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
+import { absoluteUrl, type PageInfo, SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
 import { FOUNDERS, type Person } from "@/lib/team";
 
 /** Facts for search engines, in schema.org's format. Nothing here is drawn on the page. */
@@ -17,7 +17,7 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-const ORGANIZATION = { "@id": `${SITE_URL}/#organization` };
+export const ORGANIZATION = { "@id": `${SITE_URL}/#organization` };
 
 export function personSchema(person: Person) {
   return {
@@ -28,6 +28,7 @@ export function personSchema(person: Person) {
       image: absoluteUrl(`${person.page}.webp`),
     }),
     name: person.fullName ?? person.name,
+    ...(person.alsoKnownAs && { alternateName: person.alsoKnownAs }),
     jobTitle: person.role,
     worksFor: ORGANIZATION,
     sameAs: person.links.map((link) => link.href),
@@ -71,18 +72,69 @@ export const COMPANY_SCHEMA = {
   ],
 };
 
-/** The trail Google shows above a result, e.g. Cnvrted > Scrapbook > Creators. */
-export function Breadcrumbs({ trail }: { trail: [name: string, path: string][] }) {
+type Picture = {
+  src?: string | Blob;
+  alt?: string;
+  width?: number | string;
+  height?: number | string;
+};
+
+/**
+ * What a page is, the photos on it, and the trail Google shows above its result,
+ * e.g. Cnvrted > Scrapbook > Creators. `more` adds facts only that page has.
+ */
+export function PageSchema({
+  page,
+  type = "WebPage",
+  photos,
+  trail = [],
+  more,
+}: {
+  page: PageInfo;
+  type?: string;
+  photos: Picture[];
+  trail?: [name: string, path: string][];
+  more?: object;
+}) {
+  const url = absoluteUrl(page.path);
+  const images = photos.map((photo) => ({
+    "@type": "ImageObject",
+    contentUrl: absoluteUrl(String(photo.src)),
+    caption: photo.alt,
+    width: photo.width,
+    height: photo.height,
+    creator: ORGANIZATION,
+  }));
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [["Cnvrted", "/"], ...trail].map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: absoluteUrl(path),
+    })),
+  };
   return (
     <JsonLd
       data={{
-        "@type": "BreadcrumbList",
-        itemListElement: [["Cnvrted", "/"], ...trail].map(([name, path], i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name,
-          item: absoluteUrl(path),
-        })),
+        "@graph": [
+          {
+            "@type": type,
+            "@id": `${url}#page`,
+            url,
+            name: page.title,
+            description: page.description,
+            inLanguage: "en",
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            about: ORGANIZATION,
+            primaryImageOfPage: images[0],
+            image: images,
+            ...(trail.length > 0 && { breadcrumb: { "@id": breadcrumb["@id"] } }),
+            ...more,
+          },
+          ...(trail.length > 0 ? [breadcrumb] : []),
+        ],
       }}
     />
   );

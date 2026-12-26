@@ -1,18 +1,19 @@
-import Link from "next/link";
 import { CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
-import { Breadcrumbs } from "@/components/json-ld";
+import { PageSchema, personSchema } from "@/components/json-ld";
 import { PersonLinks } from "@/components/person-links";
 import { pageMetadata } from "@/lib/seo";
 import { MOMENTS } from "@/lib/moments";
 import { TEAM } from "@/lib/team";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: "Cnvrted Team | Founders Dhruv Pradeep & Kailas Krsna",
   description:
     "Meet the team behind Cnvrted and Memularity in Bengaluru: co-founders Dhruv Pradeep (CEO) and Kailas Krsna (CTO), with engineering, design and marketing.",
   path: "/team",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const collage = (
   <ul className="collage wall">
@@ -28,7 +29,13 @@ const collage = (
 export default function Team() {
   return (
     <CompanyPage collage={collage}>
-      <Breadcrumbs trail={[["Team", "/team"]]} />
+      <PageSchema
+        page={PAGE}
+        type="AboutPage"
+        photos={MOMENTS}
+        trail={[["Team", "/team"]]}
+        more={{ mentions: TEAM.filter((person) => !person.left).map(personSchema) }}
+      />
       <h1>
         <Ink seed={3}>The team</Ink>
       </h1>
@@ -38,16 +45,7 @@ export default function Team() {
           return (
             <li key={person.name}>
               <Label>
-                {person.page ? (
-                  <>
-                    <Link href={person.page}>
-                      <Ink seed={i * 3}>{person.name}</Ink>
-                    </Link>
-                    <Ink seed={i * 3 + 1}>{`, ${person.role}`}</Ink>
-                  </>
-                ) : (
-                  <Ink seed={i * 3}>{`${person.name}, ${person.role}`}</Ink>
-                )}
+                <Ink seed={i * 3}>{`${person.name}, ${person.role}`}</Ink>
               </Label>
               <PersonLinks person={person} seed={i} />
             </li>

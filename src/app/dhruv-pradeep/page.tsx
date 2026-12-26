@@ -1,16 +1,18 @@
 import { CompanyPage } from "@/components/company-page";
 import { Ink } from "@/components/ink";
-import { Breadcrumbs, JsonLd, personSchema } from "@/components/json-ld";
+import { PageSchema, personSchema } from "@/components/json-ld";
 import { Signature } from "@/components/signature";
 import { pageMetadata } from "@/lib/seo";
 import { DHRUV } from "@/lib/team";
 
-export const metadata = pageMetadata({
+const PAGE = {
   title: "Dhruv Pradeep | Co-founder & CEO of Cnvrted",
   description:
-    "Dhruv Pradeep is the co-founder and CEO of Cnvrted in Bengaluru, now building Memularity. Read a short hello, and find the email, LinkedIn and X links.",
+    "Dhruv Pradeep is the co-founder and CEO of Cnvrted, the Bengaluru startup building Memularity. Before that: Manipal for a semester, then marketing at Morphic.",
   path: "/dhruv-pradeep",
-});
+};
+
+export const metadata = pageMetadata(PAGE);
 
 const PHOTO = {
   src: "/dhruv-pradeep.webp",
@@ -24,12 +26,15 @@ const PHOTO = {
 export default function Dhruv() {
   return (
     <CompanyPage photo={PHOTO}>
-      <JsonLd data={{ "@type": "ProfilePage", mainEntity: personSchema(DHRUV) }} />
-      <Breadcrumbs
+      <PageSchema
+        page={PAGE}
+        type="ProfilePage"
+        photos={[PHOTO]}
         trail={[
           ["Team", "/team"],
           ["Dhruv Pradeep", "/dhruv-pradeep"],
         ]}
+        more={{ mainEntity: personSchema(DHRUV) }}
       />
       <h1>
         <Ink seed={2}>Hello, I’m Dhruv Pradeep.</Ink>

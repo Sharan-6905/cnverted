@@ -2,21 +2,16 @@ import { headers } from "next/headers";
 
 /**
  * The home page's opening: old photos and the letter's words drift in, faded and out
- * of order, then settle where they belong. It plays on someone's first visit only.
- * Add ?replay to the address to see it again; a click or key press skips it.
+ * of order, then settle where they belong. It plays each time the site is opened at the
+ * home page, not when moving between pages; a click or key press skips it.
  *
  * It runs as the page is read in, before anything is drawn, so the letter never
  * flashes up first. The letter itself is ordinary HTML: with no JavaScript, reduced
  * motion or a search engine, it is simply there.
  */
 const SCRIPT = `(() => {
-  const replay = location.search.includes("replay");
   if (location.pathname !== "/" || /bot|crawl|spider/i.test(navigator.userAgent)) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  try {
-    if (localStorage.getItem("remembered") && !replay) return;
-    localStorage.setItem("remembered", "1");
-  } catch { return; }
 
   const W = innerWidth, H = innerHeight, stage = document.getElementById("memories");
   const between = (a, b) => a + (b - a) * Math.random();

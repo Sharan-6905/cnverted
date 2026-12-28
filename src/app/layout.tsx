@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, SOCIAL_IMAGE } from "@/lib/seo";
 import { Inter, Schoolbell } from "next/font/google";
+import { Remembering } from "@/components/remembering";
 import "./globals.css";
 
 const inter = Inter({
@@ -65,6 +66,7 @@ export default function RootLayout({
     >
       <body>
         {children}
+        <Remembering />
       </body>
     </html>
   );

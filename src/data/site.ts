@@ -48,7 +48,7 @@ export const EARLIER = { name: 'Sharan', role: 'founding engineer', link: 'https
 
 export const PHOTOS = {
   selfie: photo('/photos/team/street-selfie.webp', 960, 774, 'Three of the team smiling in a selfie at night, holding a Cnvrted Pvt. Ltd. folder', 'Three of us and the company folder'),
-  table: photo('/team.webp', 1024, 768, 'Four of the team smiling around a meeting table covered in laptops', 'Around the table'),
+  table: photo('/photos/team.webp', 1024, 768, 'Four of the team smiling around a meeting table covered in laptops', 'Around the table'),
   todo: photo('/photos/team/to-do-board.webp', 640, 853, 'A Cnvrted to-do list on a whiteboard, and the old Cnvrted website open on a laptop', 'The to-do list, and the old website'),
   stickers: photo('/photos/team/sticker-desk.webp', 640, 853, 'Sheets of Cnvrted stickers spread over a desk with laptops and boxes of sweets', 'Stickers and sweets'),
   plan: photo('/photos/team/whiteboard-plan.webp', 640, 853, 'Someone standing in front of a whiteboard covered in product plans', 'Product plans'),

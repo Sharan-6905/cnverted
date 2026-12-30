@@ -261,13 +261,18 @@
       "permanent": true
     },
     {
-      "source": "/team/:file*.webp",
-      "destination": "/photos/team/:file*.webp",
+      "source": "/team.webp",
+      "destination": "/photos/team.webp",
       "permanent": true
     },
     {
-      "source": "/creators/:file*.webp",
-      "destination": "/photos/creators/:file*.webp",
+      "source": "/team/:file.webp",
+      "destination": "/photos/team/:file.webp",
+      "permanent": true
+    },
+    {
+      "source": "/creators/:file.webp",
+      "destination": "/photos/creators/:file.webp",
       "permanent": true
     }
   ]

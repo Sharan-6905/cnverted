@@ -1,0 +1,94 @@
+[
+  {
+    "@type": "WebSite",
+    "@id": "https://www.cnvrted.com/#website",
+    "url": "https://www.cnvrted.com/",
+    "name": "Cnvrted",
+    "alternateName": [
+      "Cnvrted AI",
+      "Cnvrted Private Limited"
+    ],
+    "publisher": {
+      "@id": "https://www.cnvrted.com/#organization"
+    }
+  },
+  {
+    "@type": "Organization",
+    "@id": "https://www.cnvrted.com/#organization",
+    "name": "Cnvrted",
+    "legalName": "Cnvrted Private Limited",
+    "alternateName": "Cnvrted AI",
+    "url": "https://www.cnvrted.com/",
+    "logo": "https://www.cnvrted.com/favicon.png",
+    "image": "https://www.cnvrted.com/cnvrted-share.jpg",
+    "description": "Cnvrted Private Limited is a Bengaluru startup building tech around the frontier. The team behind Cnvrted AI now makes Memularity, a memory layer for AI agents.",
+    "email": "work@cnvrted.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "#41, VJ Infinity, 2nd Cross, Doctors Layout, B. Channasandra",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560043",
+      "addressCountry": "IN"
+    },
+    "founder": [
+      {
+        "@type": "Person",
+        "@id": "https://www.cnvrted.com/dhruv-pradeep#person",
+        "url": "https://www.cnvrted.com/dhruv-pradeep",
+        "image": "https://www.cnvrted.com/dhruv-pradeep.webp",
+        "name": "Dhruv Pradeep",
+        "jobTitle": "co-founder & CEO",
+        "worksFor": {
+          "@id": "https://www.cnvrted.com/#organization"
+        },
+        "description": "Dhruv Pradeep is a founder from Bengaluru, India. He is the co-founder and CEO of Cnvrted, the company building Memularity, and the author of What I Think Blog.",
+        "knowsAbout": [
+          "Startups",
+          "Artificial intelligence",
+          "AI agents",
+          "Marketing"
+        ],
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Bengaluru, India"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/dhruvprad/",
+          "https://x.com/dhruvprad",
+          "https://dhruvpradeep.in/",
+          "https://whatithink.blog/dhruv-pradeep/",
+          "https://github.com/dhruvmorphic-eng",
+          "https://medium.com/@dhruvpradeep",
+          "https://www.instagram.com/dhruvprad/",
+          "https://www.crunchbase.com/person/dhruv-pradeep"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.cnvrted.com/kailas-krsna#person",
+        "url": "https://www.cnvrted.com/kailas-krsna",
+        "image": "https://www.cnvrted.com/kailas-krsna.webp",
+        "name": "Kailas Krsna",
+        "alternateName": "Kailas Krishna",
+        "jobTitle": "co-founder & CTO",
+        "worksFor": {
+          "@id": "https://www.cnvrted.com/#organization"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/kailaskrsna/",
+          "https://x.com/kailaskrsna"
+        ]
+      }
+    ],
+    "brand": {
+      "@type": "Brand",
+      "name": "Memularity",
+      "url": "https://memularity.com/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/cnvrted",
+      "https://x.com/cnvrted"
+    ]
+  }
+]

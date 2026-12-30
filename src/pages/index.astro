@@ -1,0 +1,152 @@
+---
+import Page from '../layouts/Page.astro';
+import Arrow from '../components/Arrow.astro';
+import Mark from '../components/Mark.astro';
+import Orka from '../components/Orka.astro';
+import Roster from '../components/Roster.astro';
+import { ADDRESS, EMAIL, FOUNDERS, MEMULARITY, PHOTOS, SOCIAL } from '../data/site';
+
+const description = 'Cnvrted Private Limited is a Bengaluru startup building tech around the frontier. We make Memularity, one shared memory for all your AI apps.';
+const ways = [
+  ['The app', 'Bring in chats, files and accounts. Correct what it remembers, or erase it.', 'https://console.memularity.com', 'Open the app'],
+  ['Chrome extension', 'Your memory inside ChatGPT and Claude, off until you turn it on.', `${MEMULARITY}/docs/#extension`, 'How to add it'],
+  ['MCP server', 'One address for Claude, ChatGPT, Cursor, Codex and other apps that speak MCP.', `${MEMULARITY}/docs/#ai`, 'Connect your AI'],
+  ['Developer API', 'Give your own app a separate memory for each of its users.', `${MEMULARITY}/docs/#api`, 'Read the API'],
+];
+const steps = [
+  ['It spotted the signal', 'A funding round, a new hire, some news, or a public post asking for help.'],
+  ['It said why', 'Every lead came with the reason it fit your customer profile.'],
+  ['It wrote the opener', 'A first message, drafted from that reason and ready for you to send.'],
+];
+const looks = [
+  ['July', 'Clay', '/cnvrted/look-clay.webp', 'A smiling clay satellite dish picking up people and charts'],
+  ['Later in July', 'The whale', '/cnvrted/whale.webp', 'The logo of that time: a navy orca with bright green paper fins'],
+  ['October', 'Engravings', '/cnvrted/look-engraved.webp', 'Cnvrted in a tall serif over an engraved valley with a windmill'],
+  ['November', 'Paper and photos', '', 'The white paper mark over a photo of mountains behind yellow flowers'],
+];
+const photos = [PHOTOS.table, PHOTOS.todo, PHOTOS.stickers, PHOTOS.selfie, PHOTOS.plan, PHOTOS.london, PHOTOS.down, PHOTOS.walk];
+---
+<Page title="Cnvrted | The company behind Memularity" description={description} write={false}>
+  <section class="wrap hero">
+    <h1>Building tech around the frontier</h1>
+    <p>We’re Cnvrted, from Bengaluru. We’ve made two products. Today we’re building Memularity, which launches on 5 January. The first was a sales tool, also called Cnvrted, and we’ve stopped working on it.</p>
+  </section>
+  <section id="products" class="doors" aria-label="Our two products">
+    <a class="door mem" href="#memularity">
+      <span class="tags"><span class="status">We’re building this now</span><span class="status date">Launching 5 January</span></span>
+      <span class="name"><Mark height={34} />Memularity</span>
+      <span class="what">One shared memory for all your AI apps <Arrow to="down" /></span>
+    </a>
+    <a class="door past" href="#cnvrted">
+      <img class="photo" src="/cnvrted/sunset.webp" width="1920" height="823" alt="" />
+      <span class="status">We’ve stopped working on this</span>
+      <span class="name"><img src="/cnvrted/mark-white.webp" width="132" height="129" alt="" />Cnvrted</span>
+      <span class="what">An AI sales tool, and our first product <Arrow to="down" /></span>
+    </a>
+  </section>
+
+  <section id="memularity" class="mem world">
+    <div class="wrap mem-top">
+      <div>
+        <p class="brand"><Mark height={18} />Memularity</p>
+        <h2>Tell one AI once. <b>The rest already know.</b></h2>
+      </div>
+      <div>
+        <p class="launch">Launching on <time datetime="2027-01-05">5 January</time></p>
+        <p>Memularity brings your notes, messages and decisions into one shared memory for ChatGPT, Claude and Gemini.</p>
+        <p class="acts"><a class="btn white" href={MEMULARITY}>Visit Memularity <Arrow /></a><a class="btn ghost" href={`${MEMULARITY}/docs/`}>Read the docs</a></p>
+      </div>
+    </div>
+    <div class="wrap hands">
+      <picture><source srcset="/img/hands.avif" type="image/avif" /><img src="/img/hands.webp" width="1200" height="676" alt="Two engraved hands reaching for each other between clouds" loading="lazy" /></picture>
+      <div class="chats">
+        <form class="chat">
+          <p class="app"><img src="/img/icon-chatgpt.webp" alt="" width="22" height="22" />ChatGPT<span>October</span></p>
+          <label for="fact">We’re launching on</label>
+          <input id="fact" name="fact" type="text" value="5 January" maxlength="24" autocomplete="off" spellcheck="false" />
+        </form>
+        <div class="chat">
+          <p class="app"><img src="/img/icon-claude.webp" alt="" width="22" height="22" />Claude<span>Today</span></p>
+          <p class="ask">When do we launch?</p>
+          <p class="answer" aria-live="polite">You’re launching on <b data-know>5 January</b>. You told ChatGPT in October.</p>
+        </div>
+      </div>
+    </div>
+    <p class="wrap hint">Change the date in the ChatGPT card. It’s an example that runs only in this page.</p>
+    <div class="wrap split">
+      <video muted loop playsinline controls preload="none" poster="/img/tour.webp" width="960" height="540" data-play aria-label="A 30-second tour of Memularity"><source src="/img/tour-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' /><source src="/img/tour.mp4" type="video/mp4" /></video>
+      <ul class="ways">{ways.map(([name, text, href, cta]) => <li><h3>{name}</h3><p>{text}</p><a class="go" href={href}>{cta} <Arrow /></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="cnvrted" class="old world">
+    <div class="wrap">
+      <p class="brand"><img src="/cnvrted/mark.webp" width="132" height="131" alt="" />Cnvrted</p>
+      <div class="old-top">
+        <h2>Our first product shared our name</h2>
+        <div>
+          <p>Cnvrted was an AI sales tool. It searched the open web for businesses that looked ready to buy, and helped you start the conversation. Orka, the cat, was its assistant.</p>
+          <p class="stopped">We’ve stopped working on it.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <img class="photo" src="/cnvrted/mountains.webp" width="1672" height="941" alt="" loading="lazy" />
+        <div class="window">
+          <div class="peek"><Orka /></div>
+          <video class="app" muted loop playsinline disablepictureinpicture preload="none" poster="/img/cnvrted-app-still.webp" width="1280" height="720" data-play aria-label="The Cnvrted app: a list of companies, why each one fits, and a drafted email"><source src="/img/cnvrted-app.mp4" type="video/mp4" /></video>
+        </div>
+      </div>
+      <ul class="cards">{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ul>
+
+      <div class="named">
+        <img src="/cnvrted/eyes.svg" width="208" height="227" alt="The Cnvrted logo: two eyes, looking at each other" loading="lazy" />
+        <p>The logo is a pair of eyes, always on the lookout for the right business. The name was the goal: take one business and convert it into another’s client.</p>
+      </div>
+
+      <h3 class="looks-title">The looks it went through in 2026</h3>
+      <ul class="looks">{looks.map(([when, what, src, alt]) => <li><figure>{src
+        ? <img src={src} width="1200" height="630" alt={alt} loading="lazy" />
+        : <div class="last-look" role="img" aria-label={alt}><img src="/cnvrted/mountains.webp" width="1672" height="941" alt="" loading="lazy" /><img src="/cnvrted/mark-white.webp" width="132" height="129" alt="" loading="lazy" /></div>}<figcaption><b>{when}</b> {what}</figcaption></figure></li>)}</ul>
+
+      <div class="bye">
+        <div>
+          <h3>How a sales tool led us to a brain</h3>
+          <img src="/cnvrted/daali.svg" width="125" height="173" alt="Daali, the old site’s stick figure, waving" loading="lazy" />
+        </div>
+        <div>
+          <p>All our work was on intelligent pipelines for B2B: chains of AI steps that took a business from a first signal to a first conversation.</p>
+          <p>We kept trying to make one of those pipelines smarter. A smarter pipeline has to remember who it’s talking to, what was said and what came of it. So every time we improved it, we ended up working on its memory.</p>
+          <p>After a while, memory was most of the work, and it was useful for far more than sales. So we decided to aim for the brain itself.</p>
+          <p class="brain">That brain is <a href="#memularity">Memularity</a>.</p>
+          <p class="thanks"><b>500+ of you signed up for Cnvrted.</b> Thank you. <a class="pill" href="/creators">See the reels creators made about it</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" class="block">
+    <div class="wrap section-head"><h2>Six people, many laptops</h2><a class="btn line" href="/team">Meet the team <Arrow /></a></div>
+    <div class="strip-photos" tabindex="0" role="region" aria-label="Photos of the team">{photos.map((p) => <img src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" style={`aspect-ratio:${p.w}/${p.h}`} />)}</div>
+    <div class="wrap"><Roster /></div>
+  </section>
+
+  <section id="contact" class="wrap block write ruled">
+    <img src={PHOTOS.card.src} width={PHOTOS.card.w} height={PHOTOS.card.h} alt={PHOTOS.card.alt} loading="lazy" />
+    <div>
+      <h2>Write to us</h2>
+      <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <div class="cols">
+        <div><h3>The founders</h3>{FOUNDERS.map((p) => <p><a class="link" href={`mailto:${p.email}`}>{p.email}</a></p>)}</div>
+        <div><h3>Or send a letter</h3><address>{ADDRESS.map((l) => <span>{l}</span>)}</address></div>
+        <div><h3>Elsewhere</h3>{SOCIAL.map(([name, href]) => <p><a class="link" href={href}>{name}</a></p>)}<p><a class="link" href={MEMULARITY}>Help with Memularity</a></p></div>
+      </div>
+    </div>
+  </section>
+</Page>
+<script>
+  import '../scripts/autoplay';
+  // the example: what one app is told, the other knows
+  const fact = document.querySelector<HTMLInputElement>('#fact')!, know = document.querySelector('[data-know]')!;
+  const tell = () => { know.textContent = fact.value.trim() || '…'; };
+  fact.addEventListener('input', tell); fact.form!.addEventListener('submit', (e) => e.preventDefault()); tell();
+</script>

@@ -1,0 +1,19 @@
+---
+import Page from '../layouts/Page.astro';
+import Arrow from '../components/Arrow.astro';
+import Shot from '../components/Shot.astro';
+import { PHOTOS, REELS } from '../data/site';
+---
+<Page title="Cnvrted Scrapbook | Things We Kept Along the Way" description="Things we kept along the way at Cnvrted: photos from the meeting rooms, and the creators who helped us grow.">
+  <header class="wrap page-head"><h1>Scrapbook<br /><span>Things we kept along the way.</span></h1></header>
+  <section class="wrap block">
+    <div class="wall">
+      <a class="pin" href="/creators">
+        <h2>Creators who helped Cnvrted grow</h2>
+        <span class="three-reels">{[REELS[0], REELS[2], REELS[3]].map((r) => <img src={r.photo.src} width={r.photo.w} height={r.photo.h} alt="" />)}</span>
+        <span class="go">Watch the reels <Arrow /></span>
+      </a>
+      {[PHOTOS.todo, PHOTOS.screen, PHOTOS.card, PHOTOS.walk, PHOTOS.lake, PHOTOS.room].map((p) => <Shot photo={p} />)}
+    </div>
+  </section>
+</Page>

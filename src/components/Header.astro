@@ -1,0 +1,25 @@
+---
+import Wordmark from './Wordmark.astro';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const on = (...pages: string[]) => (pages.includes(path) ? 'page' : undefined);
+---
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Cnvrted home"><Wordmark /></a>
+    <nav aria-label="Main">
+      <a href="/#products">Products</a>
+      <a href="/team" aria-current={on('/team', '/dhruv-pradeep', '/kailas-krsna')}>Team</a>
+      <a class="extra" href="/scrapbook" aria-current={on('/scrapbook')}>Scrapbook</a>
+      <a class="btn" href="/contact" aria-current={on('/contact')}>Contact</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #000; }
+  .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+  .logo { padding-block: 10px; } .logo { flex: none; width: 116px; } .logo :global(svg) { width: 100%; }
+  nav { display: flex; align-items: center; gap: 40px; font-size: 16px; }
+  nav a:not(.btn) { padding-block: 8px; } nav a:not(.btn):is(:hover, [aria-current]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+  @media (max-width: 640px) { .wrap { height: 60px; gap: 10px; } nav { gap: 12px; font-size: 14px; } .logo { width: 78px; } nav .btn { height: 38px; padding-inline: 11px; font-size: 14px; } }
+  @media (max-width: 419px) { .extra { display: none; } } /* it is in the footer too */
+</style>

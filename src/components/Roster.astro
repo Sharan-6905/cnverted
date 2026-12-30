@@ -1,0 +1,15 @@
+---
+// Everyone on the team, with where to find them. The founders' names lead to their own pages.
+import { EARLIER, FOUNDERS, TEAM } from '../data/site';
+interface Props { founders?: boolean }
+const { founders = true } = Astro.props;
+const people = [...(founders ? FOUNDERS : []), ...TEAM];
+---
+<ul class:list={['roster', { four: !founders }]}>
+  {people.map((p) => <li>
+    <h3>{'slug' in p ? <a href={`/${p.slug}`}>{p.name}</a> : p.name}</h3>
+    <p>{p.role}</p>
+    <p class="links">{p.links.map(([name, href]) => <a class="link" href={href} aria-label={`${p.name}: ${name}`}>{name}</a>)}</p>
+  </li>)}
+</ul>
+<p class="earlier">Earlier: <a class="link" href={EARLIER.link}>{EARLIER.name}</a>, {EARLIER.role}.</p>

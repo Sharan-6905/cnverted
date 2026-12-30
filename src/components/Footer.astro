@@ -1,0 +1,28 @@
+---
+import Wordmark from './Wordmark.astro';
+import { ADDRESS, CIN, EMAIL, MEMULARITY, SOCIAL } from '../data/site';
+const { write = true } = Astro.props as { write?: boolean }; // off on pages that already say how to write to us
+---
+<footer class="footer">
+  <div class="wrap">
+    {write && <div class="say"><h2>Write to us</h2><a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>}
+    <div class="lists">
+      <nav aria-label="Company"><h3>Cnvrted, the company</h3><a href="/team">Team</a><a href="/scrapbook">Scrapbook</a><a href="/contact">Contact</a>{SOCIAL.map(([name, href]) => <a href={href} aria-label={`Cnvrted on ${name}`}>{name}</a>)}</nav>
+      <nav aria-label="Memularity"><h3>Memularity</h3><p>Launching 5 January</p><a href={MEMULARITY}>Visit Memularity</a><a href={`${MEMULARITY}/docs/`}>Docs</a></nav>
+      <nav aria-label="Cnvrted, the product"><h3>Cnvrted, the product</h3><p>We’ve stopped working on this</p><a href="/#cnvrted">What it was</a><a href="/creators">Creators</a></nav>
+      <div><h3>Cnvrted Private Limited</h3><p>{ADDRESS.map((l) => <span>{l}</span>)}</p><p>CIN {CIN}</p></div>
+    </div>
+    <Wordmark class="big" />
+  </div>
+</footer>
+<style>
+  .footer { background: #000; color: #fff; padding-top: 72px; overflow: hidden; } .footer :focus-visible { outline-color: #fff; }
+  .say { padding-bottom: 56px; } .mail { color: #fff; }
+  .lists { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 40px 32px; font-size: 15px; line-height: 24px; }
+  .say + .lists { padding-top: 40px; border-top: 1px solid #ffffff4d; }
+  h3 { font-size: 15px; margin-bottom: 6px; } p { color: #ffffffb3; } p span { display: block; }
+  nav a { display: block; width: fit-content; padding-block: 3px; } nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .footer :global(.big) { display: block; width: 100%; height: auto; margin-block: 80px 40px; }
+  @media (max-width: 900px) { .footer { padding-top: 48px; } .lists { grid-template-columns: 1fr 1fr; } .footer :global(.big) { margin-block: 48px 24px; } }
+  @media (max-width: 480px) { .lists { grid-template-columns: 1fr; } }
+</style>

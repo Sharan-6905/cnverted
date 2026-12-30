@@ -1,8 +1,8 @@
 # Cnvrted
 
-> Cnvrted Private Limited is a Bengaluru, India startup building tech around the frontier. Its first product was Cnvrted AI, which more than 500 people signed up for. The team then pivoted, and now builds Memularity, a memory layer for AI agents and LLMs.
+> Cnvrted Private Limited is a Bengaluru, India startup building tech around the frontier. It has made two products. The first was Cnvrted (also called Cnvrted AI), a B2B sales tool that more than 500 people signed up for; the team has stopped working on it. Making its pipelines smarter kept leading to work on memory, so the team now builds Memularity, one shared memory for all your AI apps, launching on 5 January 2027.
 
-- Legal name: Cnvrted Private Limited (also searched as Cnvrted AI). The spelling is "Cnvrted", without the vowels, not "Converted".
+- Legal name: Cnvrted Private Limited (also searched as Cnvrted AI). The spelling is "Cnvrted", not "Converted".
 - Founders: Dhruv Pradeep (co-founder and CEO) and Kailas Krsna, also spelled Kailas Krishna (co-founder and CTO)
 - Current product: [Memularity](https://memularity.com/)
 - Email: work@cnvrted.com
@@ -10,7 +10,7 @@
 
 ## Pages
 
-- [Home](https://www.cnvrted.com/): what happened to Cnvrted AI and what the team is building now
+- [Home](https://www.cnvrted.com/): both products, and how the first led to Memularity
 - [Team](https://www.cnvrted.com/team): everyone at Cnvrted, their roles and photos
 - [Dhruv Pradeep](https://www.cnvrted.com/dhruv-pradeep): who he is, and how to reach him
 - [Kailas Krsna](https://www.cnvrted.com/kailas-krsna): who he is, and how to reach him

@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro';
+import Arrow from '../components/Arrow.astro';
+import { FOUNDERS, type Founder } from '../data/site';
+export const getStaticPaths = () => FOUNDERS.map((f, i) => ({ params: { founder: f.slug }, props: { f, other: FOUNDERS[1 - i] } }));
+const { f, other } = Astro.props as { f: Founder; other: Founder };
+const url = `https://www.cnvrted.com/${f.slug}`;
+const ld = { '@type': 'ProfilePage', '@id': `${url}#page`, url, name: f.title, description: f.description, isPartOf: { '@id': 'https://www.cnvrted.com/#website' }, mainEntity: { '@id': `${url}#person` } }; // the person is in site-graph.json
+---
+<Page title={f.title} description={f.description} image={f.photo.src} ld={ld}>
+  <section class="wrap hello">
+    <img src={f.photo.src} width={f.photo.w} height={f.photo.h} alt={f.photo.alt} />
+    <div>
+      <p class="role">{f.role}</p>
+      <h1>Hello, I’m <span>{f.name}.</span></h1>
+      <div class="bio">{f.bio.map((p) => <p>{p}</p>)}</div>
+      <p class="links"><a class="link" href={`mailto:${f.email}`}>{f.email}</a>{f.links.map(([name, href]) => <a class="link" href={href}>{name}</a>)}</p>
+    </div>
+  </section>
+  <nav class="wrap next" aria-label="More people"><a class="go" href="/team">The whole team <Arrow /></a><a class="go" href={`/${other.slug}`}>Meet {other.name} <Arrow /></a></nav>
+</Page>

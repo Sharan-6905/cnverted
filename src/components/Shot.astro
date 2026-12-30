@@ -1,0 +1,6 @@
+---
+import type { Photo } from '../data/site';
+interface Props { photo: Photo; eager?: boolean }
+const { photo: p, eager = false } = Astro.props;
+---
+<figure class="shot"><img src={p.src} width={p.w} height={p.h} alt={p.alt} loading={eager ? 'eager' : 'lazy'} />{p.note && <figcaption>{p.note}</figcaption>}</figure>

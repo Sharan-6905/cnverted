@@ -1,0 +1,11 @@
+---
+// A small arrow the size of the text around it. Open Sans has no arrows, so as text each device would draw its own.
+interface Props { to?: 'right' | 'down' }
+const { to = 'right' } = Astro.props;
+const turn = { right: 0, down: 90 }[to];
+---
+<svg class="arrow" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path transform={`rotate(${turn} 8 8)`} d="M2 8h12M9.500 3.500L14 8l-4.500 4.500" /></svg>
+
+<style>
+  .arrow { display: inline-block; vertical-align: -.125em; flex: none; }
+</style>

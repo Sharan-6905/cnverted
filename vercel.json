@@ -1,0 +1,274 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(png|jpg|webp|avif|svg|ico|mp4)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/indexnow-key.txt",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/data-deletion",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/memory",
+      "destination": "https://memularity.com",
+      "permanent": true
+    },
+    {
+      "source": "/memory/:path*",
+      "destination": "https://memularity.com",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/book-demo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/book-demo/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/careers/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/customers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/customers/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/early-access",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/early-access/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/help-center",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/help-center/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/join-slack",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/join-slack/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/learn",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/learn/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/new-home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/new-home/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/og-preview",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/og-preview/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/why-cnvrted",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/why-cnvrted/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/team/:file*.webp",
+      "destination": "/photos/team/:file*.webp",
+      "permanent": true
+    },
+    {
+      "source": "/creators/:file*.webp",
+      "destination": "/photos/creators/:file*.webp",
+      "permanent": true
+    }
+  ]
+}

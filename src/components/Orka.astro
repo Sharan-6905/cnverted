@@ -1,0 +1,65 @@
+---
+// Orka, the old product's papercraft cat. Same drawing as cnvrted/src/components/crockedglass/Orka.jsx, without React.
+import { EYES, REST, MOODS, brow, lid } from '../scripts/orka-shapes';
+const EAR_L = 'M300,318L372,106Q381,96 391,108L552,226Z';
+const EAR_R = 'M728,226L889,108Q899,96 908,106L980,318Z';
+const MUZZLE = 'M512,478Q506,408 582,398Q640,390 664,418Q688,390 746,398Q818,408 812,478Q808,560 664,566Q516,560 512,478Z';
+const HEAD = 'M170,560L198,470Q232,382 300,324Q420,230 560,213Q650,197 740,213Q880,230 980,324Q1048,382 1082,470L1110,560Z';
+const PAW_L = 'M213,580L215,522Q217,462 300,458Q396,456 408,520L412,580Q411,600 390,600L236,600Q213,600 213,580Z';
+const PAW_R = 'M1067,580L1065,522Q1063,462 980,458Q884,456 872,520L868,580Q869,600 890,600L1044,600Q1067,600 1067,580Z';
+
+// low-poly paper facets: a jittered grid split into triangles, the same every build
+let s = 11;
+const rand = () => { let t = (s += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const cell = 58, cols = 18, rows = 10;
+const pts = Array.from({ length: rows + 1 }, (_, j) => Array.from({ length: cols + 1 }, (_, i) => {
+  const edge = !i || !j || i === cols || j === rows, k = () => (edge ? 0 : (rand() - .5) * cell * .7);
+  return [140 + i * cell + k(), 80 + j * cell + k()];
+}));
+const facets: { d: string; fill: string; o: string }[] = [];
+for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+  const [a, b, c, d] = [pts[j][i], pts[j][i + 1], pts[j + 1][i], pts[j + 1][i + 1]];
+  for (const t of rand() > .5 ? [[a, b, d], [a, d, c]] : [[a, b, c], [b, d, c]]) {
+    const light = rand() > .5;
+    facets.push({ d: `M${t.map((p) => p.map((n) => n.toFixed(0)).join()).join('L')}Z`, fill: light ? '#fff' : '#000', o: (.015 + rand() * .05).toFixed(3) });
+  }
+}
+const pupil = (e: typeof EYES[number]) => { const dx = REST.x - e.cx, dy = REST.y - e.cy, d = Math.hypot(dx, dy); return { x: e.cx + dx / d * (e.rx - e.r * .7), y: e.cy + dy / d * (e.ry - e.r * .55) }; };
+---
+<svg class="orka" viewBox="140 90 1000 512" role="img" aria-label="Orka, an orange papercraft cat, peeking over the edge" data-orka>
+  <defs>
+    <clipPath id="ok-body"><path d={EAR_L} /><path d={EAR_R} /><path d={HEAD} /><path d={PAW_L} /><path d={PAW_R} /></clipPath>
+    <clipPath id="ok-head"><path d={HEAD} /></clipPath>
+    {EYES.map((e, i) => <Fragment><clipPath id={`ok-eye${i}`}><ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} /></clipPath><clipPath id={`ok-lid${i}`}><path data-lid d={lid(MOODS.grumpy[i], e, 0)} /></clipPath></Fragment>)}
+  </defs>
+  <path d={EAR_L} fill="#F28A2E" /><path d="M381,104L552,226L490,236Z" fill="#E2672A" opacity=".55" />
+  <path d="M340,300L379,134L464,224Q396,250 340,300Z" fill="#EE7482" /><path d="M379,132L468,226L418,236Z" fill="#DD5A6B" opacity=".5" />
+  <path d={EAR_R} fill="#F28A2E" /><path d="M899,104L728,226L790,236Z" fill="#F79E45" opacity=".7" />
+  <path d="M940,300L901,134L816,224Q884,250 940,300Z" fill="#EE7482" /><path d="M901,132L944,318L900,290Z" fill="#DD5A6B" opacity=".45" />
+  <path d={HEAD} fill="#F28A2E" />
+  <g clip-path="url(#ok-head)">
+    <path d="M150,560L205,450L300,560Z M1130,560L1075,450L980,560Z" fill="#D85E1E" opacity=".5" />
+    <path d="M240,345L345,368L300,398Z M205,420L305,430L222,462Z M1040,345L935,368L980,398Z M1075,420L975,430L1058,462Z" fill="#E2672A" />
+  </g>
+  <g data-face>
+    <path d="M546,214L598,206L604,276Z M616,201L688,201L652,312Z M706,206L752,214L700,276Z" fill="#E2672A" />
+    {EYES.map((e, i) => <g>
+      <g clip-path={`url(#ok-eye${i})`}><g clip-path={`url(#ok-lid${i})`}>
+        <ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} fill="#FBEBD8" />
+        <circle data-pupil cx={pupil(e).x} cy={pupil(e).y} r={e.r} fill="#24160F" />
+      </g></g>
+      <path data-brow d={brow(MOODS.grumpy[i], !i)} fill="#4B2717" />
+    </g>)}
+    <path d="M618,334L704,334L664,392Z" fill="#F79E45" />
+    <path d={MUZZLE} fill="#F7D7AE" /><path d="M664,424L604,500L664,566L724,500Z" fill="#EBC291" opacity=".55" />
+    <path d="M664,428L664,452" stroke="#D9A876" stroke-width="4" stroke-linecap="round" />
+    <path d="M628,384L700,384Q706,390 699,398L670,428Q664,433 658,428L629,398Q622,390 628,384Z" fill="#5B2C20" />
+    <path d="M330,398Q404,404 474,440Q402,420 332,412Z M338,464Q404,450 470,452Q404,464 340,476Z M970,384Q896,394 830,434Q900,410 972,398Z M968,452Q904,448 838,454Q904,462 966,466Z" fill="#F7D7AE" />
+  </g>
+  {[[PAW_L, 272, 318, 362], [PAW_R, 918, 962, 1008]].map(([d, ...toes]) => <g>
+    <path d={d as string} fill="#F7D7AE" stroke="#EBC291" stroke-width="3" />
+    {toes.map((x) => <path d={`M${x},600Q${+x - 3},560 ${+x + 2},528`} stroke="#D9A876" stroke-width="5" stroke-linecap="round" fill="none" />)}
+  </g>)}
+  <g clip-path="url(#ok-body)" pointer-events="none">{facets.map((f) => <path d={f.d} fill={f.fill} opacity={f.o} />)}</g>
+</svg>
+<script>import '../scripts/orka';</script>

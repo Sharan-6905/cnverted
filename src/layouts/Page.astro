@@ -1,0 +1,36 @@
+---
+// The company is black and white. Colour only comes in with the products: `.mem` is Memularity's look, `.old` the retired product's (src/styles/site.css).
+import '@fontsource-variable/open-sans';
+import '@fontsource-variable/bricolage-grotesque';
+import latin from '@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2?url';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import graph from '../data/site-graph.json'; // who Cnvrted and its founders are, for search engines: on every page
+interface Props { title: string; description: string; image?: string; ld?: object; write?: boolean; index?: boolean }
+const { title, description, image = '/cnvrted-share.jpg', ld, write, index = true } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {index ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex, follow" />}
+  <meta name="google-site-verification" content="a75IvLpxbTPDRrbkfayrxglnfwi7ukJnVAUkMWMiQ1k" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:site_name" content="Cnvrted" /><meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} /><meta property="og:image" content={new URL(image, Astro.site).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': ld ? [...graph, ld] : graph })} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer write={write} />
+</body>
+</html>

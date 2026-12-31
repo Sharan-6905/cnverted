@@ -1,5 +1,4 @@
 ---
-import Wordmark from './Wordmark.astro';
 import { ADDRESS, CIN, EMAIL, MEMULARITY, SOCIAL } from '../data/site';
 const { write = true } = Astro.props as { write?: boolean }; // off on pages that already say how to write to us
 ---
@@ -12,17 +11,13 @@ const { write = true } = Astro.props as { write?: boolean }; // off on pages tha
       <nav aria-label="Cnvrted, the product"><h3>Cnvrted, the product</h3><p>We’ve stopped working on this</p><a href="/story#cnvrted">What it was</a><a href="/creators">Creators</a></nav>
       <div><h3>Cnvrted Private Limited</h3><p>{ADDRESS.map((l) => <span>{l}</span>)}</p><p>CIN {CIN}</p></div>
     </div>
-    <Wordmark class="big" />
+    <p class="big" aria-hidden="true">Cnvrted</p>
   </div>
 </footer>
 <style>
-  .footer { background: #000; color: #fff; padding-top: 72px; overflow: hidden; } .footer :focus-visible { outline-color: #fff; }
-  .say { padding-bottom: 56px; } .mail { color: #fff; }
-  .lists { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 40px 32px; font-size: 15px; line-height: 24px; }
-  .say + .lists { padding-top: 40px; border-top: 1px solid #ffffff4d; }
-  h3 { font-size: 15px; margin-bottom: 6px; } p { color: #ffffffb3; } p span { display: block; }
-  nav a { display: block; width: fit-content; padding-block: 3px; } nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
-  .footer :global(.big) { display: block; width: 100%; height: auto; margin-block: 80px 40px; }
-  @media (max-width: 900px) { .footer { padding-top: 48px; } .lists { grid-template-columns: 1fr 1fr; } .footer :global(.big) { margin-block: 48px 24px; } }
-  @media (max-width: 480px) { .lists { grid-template-columns: 1fr; } }
+  .footer { padding: var(--room) 0 var(--pad); } .say { display: grid; grid-template-columns: var(--halves); column-gap: var(--gap); margin-bottom: clamp(56px, 7vw, 104px); }
+  .lists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--gap); padding-top: 16px; border-top: 1px solid #000; font-size: 16px; line-height: 1.6; color: var(--grey); }
+  h3 { color: #000; } p span, nav a { display: block; } nav a { width: fit-content; } nav a:hover { color: #000; }
+  .big { margin: clamp(56px, 7vw, 104px) 0 0 -.02em; font-size: 29vw; line-height: .8; letter-spacing: -.03em; white-space: nowrap; }
+  @media (max-width: 760px) { .say { display: block; } .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 15px; } .lists > div { letter-spacing: -.02em; } .lists > div p:last-child { font-size: 13px; } .big { font-size: 27.4vw; } }
 </style>

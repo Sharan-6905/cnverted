@@ -4,9 +4,9 @@ import Shot from '../components/Shot.astro';
 import { ADDRESS, EMAIL, FOUNDERS, MEMULARITY, PHOTOS, SOCIAL } from '../data/site';
 ---
 <Page title="Contact Cnvrted | Email, Founders & Address" description="Write to Cnvrted at work@cnvrted.com, reach co-founders Dhruv Pradeep and Kailas Krsna, or send a letter to Bengaluru." write={false}>
-  <header class="wrap page-head"><h1>Email us at<br /><a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a></h1></header>
-  <section class="wrap block write-page">
+  <section class="wrap grid write-page">
     <div>
+      <header class="page-head"><h1>Email us at<br /><a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a></h1></header>
       <h2>Or reach the founders</h2>
       <p class="lede">You can also reach out to Dhruv and Kailas, co-founders of Cnvrted.</p>
       <ul class="reach">

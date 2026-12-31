@@ -6,8 +6,8 @@ import Shot from '../components/Shot.astro';
 import { FOUNDERS, PHOTOS } from '../data/site';
 ---
 <Page title="Cnvrted Team | Founders Dhruv Pradeep & Kailas Krsna" description="The team behind Cnvrted and Memularity: founders Dhruv Pradeep and Kailas Krsna, and the people building with them in Bengaluru.">
-  <header class="wrap page-head"><h1>Team<br /><span>Six people, many laptops.</span></h1><p>We’re building tech around the frontier, from Bengaluru.</p></header>
-  <section class="wrap block">
+  <section class="wrap grid team-top">
+    <header class="page-head"><h1>Team<br /><span>Six people, many laptops.</span></h1><p>We’re building tech around the frontier, from Bengaluru.</p></header>
     <div class="founders">
       {FOUNDERS.map((f) => <article class="founder">
         <img src={f.photo.src} width={f.photo.w} height={f.photo.h} alt={f.photo.alt} />
@@ -17,7 +17,7 @@ import { FOUNDERS, PHOTOS } from '../data/site';
     <div class="after-founders"><Roster founders={false} /></div>
   </section>
   <section class="wrap block" aria-label="Photos of the team">
-    <div class="wall">{[PHOTOS.table, PHOTOS.plan, PHOTOS.selfie, PHOTOS.down, PHOTOS.stickers, PHOTOS.london].map((p) => <Shot photo={p} />)}</div>
+    <div class="strip">{[PHOTOS.table, PHOTOS.plan, PHOTOS.selfie, PHOTOS.down, PHOTOS.stickers, PHOTOS.london].map((p) => <Shot photo={p} />)}</div>
     <a class="go" href="/scrapbook">More in the scrapbook <Arrow /></a>
   </section>
 </Page>

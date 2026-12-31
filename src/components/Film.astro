@@ -1,0 +1,11 @@
+---
+// A wide film still whose cloud moves a little on its string. Without WebGL, or with reduced motion, it is just the picture.
+// The stills are 2172 by 724; a taller one has more sky added on top, and the cloud is still given within the original.
+interface Props { name: string; alt: string; cloud: [x: number, y: number]; eager?: boolean; height?: number; sizes?: string }
+const { name, alt, cloud, eager = false, height = 724, sizes = '(max-width: 760px) 1200px, 100vw' } = Astro.props;
+---
+<figure class="film" data-cloud={cloud.join(',')}>
+  <img src={`/film/${name}.webp`} srcset={`/film/${name}-1200.webp 1200w, /film/${name}.webp 2172w`} sizes={sizes} width="2172" height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  <slot />
+</figure>
+<script>import '../scripts/film';</script>

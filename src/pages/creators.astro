@@ -4,15 +4,14 @@ import Arrow from '../components/Arrow.astro';
 import { POSTS, REELS } from '../data/site';
 ---
 <Page title="Cnvrted Creators | Reels & Posts About Cnvrted AI" description="Reels and posts by the creators who helped Cnvrted grow. Tap one to watch.">
-  <div class="old world">
-  <header class="wrap">
+  <header class="wrap creators-head">
     <p class="brand"><img src="/cnvrted/mark.webp" width="132" height="131" alt="" />Cnvrted</p>
     <div class="old-top"><h1>The creators who helped Cnvrted grow</h1><div><p>Tap one to watch. Reels open on Instagram.</p><p class="stopped">Cnvrted was our first product. We’ve stopped working on it.</p></div></div>
   </header>
   <section class="wrap">
     <div class="reels">
       {REELS.map((r, i) => <a class="reel" href={r.href}>
-        <span class="poster"><img src={r.photo.src} width={r.photo.w} height={r.photo.h} alt={r.photo.alt} loading={i < 4 ? 'eager' : 'lazy'} /><span class="play" aria-hidden="true"><svg viewBox="0 0 7 9" width="14" height="18" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h1v1h2v1h2v1h1v1h1v1H6v1H5v1H3v1H1v1H0z" /></svg></span></span>
+        <span class="poster"><img src={r.photo.src} width={r.photo.w} height={r.photo.h} alt={r.photo.alt} loading={i < 4 ? 'eager' : 'lazy'} /><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14" width="16" height="18" fill="currentColor"><path d="M0 0l12 7-12 7z" /></svg></span></span>
         <h2>{r.title}</h2><p>@{r.handle}</p>
       </a>)}
       <p class="tally"><b>500+</b> of you signed up.</p>
@@ -21,5 +20,4 @@ import { POSTS, REELS } from '../data/site';
   <section class="wrap" aria-label="Posts">
     <div class="posts">{POSTS.map((p) => <figure class="post"><blockquote>“{p.quote}”</blockquote><figcaption><a class="go" href={p.href}>{p.by} <Arrow /></a></figcaption></figure>)}</div>
   </section>
-  </div>
 </Page>

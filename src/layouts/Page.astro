@@ -1,14 +1,13 @@
 ---
-// The company is black and white. Colour only comes in with the products: `.mem` is Memularity's look, `.old` the retired product's (src/styles/site.css).
-import '@fontsource-variable/open-sans';
-import '@fontsource-variable/bricolage-grotesque';
-import latin from '@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2?url';
+// One middle line, one big picture, Newsreader, black on white. The rules are at the top of src/styles/site.css.
+import '@fontsource-variable/newsreader/wght.css';
+import latin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import graph from '../data/site-graph.json'; // who Cnvrted and its founders are, for search engines: on every page
-interface Props { title: string; description: string; image?: string; ld?: object; write?: boolean; only?: boolean; index?: boolean }
-const { title, description, image = '/cnvrted-share.jpg', ld, write, only = false, index = true } = Astro.props;
+interface Props { title: string; description: string; image?: string; ld?: object; write?: boolean; bare?: boolean; index?: boolean }
+const { title, description, image = '/cnvrted-share.jpg', ld, write, bare = false, index = true } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
 ---
 <!doctype html>
@@ -27,10 +26,10 @@ const url = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
   <link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': ld ? [...graph, ld] : graph })} />
 </head>
-<body class:list={{ only }}>
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <Header />
+  {!bare && <Header />}
   <main id="main"><slot /></main>
-  {!only && <Footer write={write} />}
+  {!bare && <Footer write={write} />}
 </body>
 </html>

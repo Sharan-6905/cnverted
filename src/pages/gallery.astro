@@ -1,0 +1,11 @@
+---
+// Every photo we have, with its caption.
+import Page from '../layouts/Page.astro';
+import Shot from '../components/Shot.astro';
+import { PHOTOS as P } from '../data/site';
+const all = [P.table, P.walk, P.stickers, P.selfie, P.plan, P.lake, P.london, P.todo, P.down, P.card, P.screen, P.room];
+---
+<Page title="Cnvrted Gallery | Photos of the Team at Work" description="Photos from Cnvrted in Bengaluru: the team around the table, the whiteboards, the meeting rooms and the night walks.">
+  <header class="wrap page-head"><h1>Gallery</h1></header>
+  <section class="wrap block"><div class="kept">{all.map((p, i) => <Shot photo={p} eager={i < 3} />)}</div></section>
+</Page>

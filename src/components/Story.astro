@@ -1,0 +1,35 @@
+---
+// The whole story on one screen, white on the black and white picture. Only Memularity is linked in it, on Dhruv's word;
+// everything else is in the row at the bottom, on the dark dune.
+import { MEMULARITY } from '../data/site';
+const more = [['Team', '/team'], ['Gallery', '/gallery'], ['Creators', '/creators'], ['Scrapbook', '/scrapbook'], ['Contact', '/contact']];
+---
+<div class="story">
+  <div class="words">
+    <p><span>We made something called Cnvrted.</span> <span>More than 500 people signed up.</span></p>
+    <p><span>From the outside, it looked like it was working.</span> <span>From the inside, we couldn’t see where it was going.</span></p>
+    <p><span>The team was always strong.</span> <span>The direction wasn’t.</span></p>
+    <p class="turn">So we stopped.</p>
+    <p>It’s hard to let go of something you built. But one thing wouldn’t let go of us. Every time we tried to make it smarter, we ended up teaching it to remember.</p>
+    <p><span>So we started again, with just that.</span> <span>It’s called <a href={MEMULARITY}>Memularity</a>.</span></p>
+    <p><span>We still can’t see the whole frontier.</span> <span>We’re going anyway.</span></p>
+  </div>
+  <nav aria-label="More about Cnvrted">{more.map(([name, href]) => <a href={href}>{name}</a>)}</nav>
+</div>
+
+<style>
+  .story { display: grid; grid-template-rows: 1fr auto; padding: 24px clamp(18px, 2.2vw, 44px) clamp(18px, 2.2vw, 36px); color: #fff; background: #111; font-size: clamp(15px, min(12.5px + .74vw, 2.75svh), 29px); line-height: 1.38; letter-spacing: -.01em; text-align: center; }
+  .words { margin: auto; max-width: 27em; } .words :is(p, span) { text-wrap: balance; } .words span { display: block; } .words p + p { margin-top: .9em; }
+  .words .turn { margin-block: .62em; font-size: 1.75em; line-height: 1.15; letter-spacing: -.025em; } .words .turn + p { margin-top: 0; }
+  .story a:focus-visible { outline-color: #fff; } .words a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } .words a:hover { text-decoration-thickness: 2px; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(14px, 2.4vw, 40px); padding-top: 14px; font-size: clamp(15px, 13px + .3vw, 19px); } nav a { padding: 6px 0; color: #ffffffc4; } nav a:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+
+  /* once the script runs, the story lies on the picture and lands when the colour has gone */
+  :global(.deck) .story { position: absolute; inset: 0; overflow: hidden; background: none; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .18s, transform 0s .18s; }
+  :global(.deck) .story:global(.on) { opacity: 1; transform: none; transition: opacity .5s 1.2s, transform .6s 1.2s cubic-bezier(.2, .8, .2, 1); } :global(.deck) .story:global(.on) a { pointer-events: auto; }
+  :global(.deck) .story:global(.on.tall) { overflow-y: auto; pointer-events: auto; }
+  @media (orientation: portrait) { .story { font-size: clamp(15px, min(13px + 1vw, 2.45svh), 26px); } .words { padding-bottom: 7svh; } }
+  @media (max-width: 350px) { .story { padding-top: 14px; font-size: 14px; } .words { padding-bottom: 0; } nav { gap: 0 11px; font-size: 14px; } }
+  @media (max-height: 480px) and (orientation: landscape) { .story { padding-top: 14px; font-size: 14.5px; } .words { max-width: 44em; } .words span { display: inline; } .words p + p { margin-top: .7em; } nav { padding-top: 4px; } } /* a phone on its side: longer, fewer lines */
+  @media (prefers-reduced-motion: reduce) { :global(.deck) .story, :global(.deck) .story:global(.on) { transform: none; transition: none; } }
+</style>

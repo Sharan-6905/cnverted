@@ -1,27 +1,35 @@
 ---
-// Just the two products. Everything about them is on /story.
+// Built slide by slide, on Dhruv's word. Black on white, Newsreader, one picture, in colour until the story starts.
 import Page from '../layouts/Page.astro';
-import Arrow from '../components/Arrow.astro';
-import Mark from '../components/Mark.astro';
+import Film from '../components/Film.astro';
+import Story from '../components/Story.astro';
 
 const description = 'Cnvrted Private Limited is a Bengaluru startup building tech around the frontier. We make Memularity, one shared memory for all your AI apps.';
 ---
-<Page title="Cnvrted | The company behind Memularity" description={description} only>
-  <section class="wrap hero">
-    <h1>Building tech around the frontier</h1>
-    <p>We’re Cnvrted, from Bengaluru. We’ve made two products. Today we’re building Memularity, which launches on 5 January. The first was a sales tool, also called Cnvrted, and we’ve stopped working on it.</p>
-  </section>
-  <section id="products" class="doors" aria-label="Our two products">
-    <a class="door mem" href="/story#memularity">
-      <span class="tags"><span class="status">We’re building this now</span><span class="status date">Launching 5 January</span></span>
-      <span class="name"><Mark height={34} />Memularity</span>
-      <span class="what">One shared memory for all your AI apps <Arrow /></span>
-    </a>
-    <a class="door past" href="/story#cnvrted">
-      <img class="photo" src="/cnvrted/sunset.webp" width="1920" height="823" alt="" />
-      <span class="status">We’ve stopped working on this</span>
-      <span class="name"><img src="/cnvrted/mark-white.webp" width="132" height="129" alt="" />Cnvrted</span>
-      <span class="what">An AI sales tool, and our first product <Arrow /></span>
-    </a>
+<Page title="Cnvrted | The company behind Memularity" description={description} bare>
+  <section class="open">
+    <div class="opening">
+      <p class="name">Cnvrted</p>
+      <h1>Building tech around the frontier</h1>
+      <Film name="frontier-sky" height={1500} sizes="2172px" alt="A tiny figure crossing a vast dark dune under a wide sky, holding a white cloud on a string" cloud={[.835, .33]} eager />
+    </div>
+    <Story />
   </section>
 </Page>
+<script>import '../scripts/deck';</script>
+
+<style>
+  /* Step 0: the line on white with the picture below it. Step 1 opens the picture until it covers the screen, then takes its
+     colour away for the story. The picture is always full size; only the window onto it (clip-path) grows. */
+  .open { --edge: clamp(18px, 2.2vw, 44px); --size: min(4.7vw, clamp(17px, 14px + .7vw, 30px)); position: relative; }
+  .opening { position: relative; height: 100svh; overflow: hidden; background: #fff; }
+  .open:global(.deck) { height: 100dvh; overflow: hidden; } .open:global(.deck) .opening { height: 100%; }
+  .name, h1 { position: absolute; top: var(--edge); font-size: var(--size); line-height: 1; letter-spacing: -.015em; white-space: nowrap; } /* one size, one row; the name is only heavier */
+  .name { right: var(--edge); font-weight: 600; }
+  h1 { left: var(--edge); font-weight: 400; }
+  .opening :global(.film) { position: absolute; inset: 0; margin: 0; clip-path: inset(calc(var(--edge) * 1.8 + var(--size)) var(--edge) 0); filter: grayscale(0) brightness(1) contrast(1); transition: clip-path .8s .25s cubic-bezier(.6, 0, .15, 1), filter .4s; }
+  .open:global(.deck:not([data-step='0'])) .opening :global(.film) { clip-path: inset(0 0 0); filter: grayscale(1) brightness(.64) contrast(1.15); transition: clip-path .85s cubic-bezier(.6, 0, .15, 1), filter .7s .7s; }
+  .opening :global(.film > :is(img, canvas)) { position: absolute; inset: 0 0 0 auto; width: 118%; max-width: none; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 99% 100%; }
+  @media (prefers-reduced-motion: reduce) { .open .opening :global(.film), .open:global(.deck:not([data-step='0'])) .opening :global(.film) { transition: none; } }
+</style>
+<style is:global>html:has(.deck) { overscroll-behavior-y: none; }</style>

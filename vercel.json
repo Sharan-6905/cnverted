@@ -67,12 +67,12 @@
   "redirects": [
     {
       "source": "/about",
-      "destination": "/",
+      "destination": "/story",
       "permanent": true
     },
     {
       "source": "/about.html",
-      "destination": "/",
+      "destination": "/story",
       "permanent": true
     },
     {

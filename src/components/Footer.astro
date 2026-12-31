@@ -7,9 +7,9 @@ const { write = true } = Astro.props as { write?: boolean }; // off on pages tha
   <div class="wrap">
     {write && <div class="say"><h2>Write to us</h2><a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>}
     <div class="lists">
-      <nav aria-label="Company"><h3>Cnvrted, the company</h3><a href="/team">Team</a><a href="/scrapbook">Scrapbook</a><a href="/contact">Contact</a>{SOCIAL.map(([name, href]) => <a href={href} aria-label={`Cnvrted on ${name}`}>{name}</a>)}</nav>
+      <nav aria-label="Company"><h3>Cnvrted, the company</h3><a href="/story">Our story</a><a href="/team">Team</a><a href="/scrapbook">Scrapbook</a><a href="/contact">Contact</a>{SOCIAL.map(([name, href]) => <a href={href} aria-label={`Cnvrted on ${name}`}>{name}</a>)}</nav>
       <nav aria-label="Memularity"><h3>Memularity</h3><p>Launching 5 January</p><a href={MEMULARITY}>Visit Memularity</a><a href={`${MEMULARITY}/docs/`}>Docs</a></nav>
-      <nav aria-label="Cnvrted, the product"><h3>Cnvrted, the product</h3><p>We’ve stopped working on this</p><a href="/#cnvrted">What it was</a><a href="/creators">Creators</a></nav>
+      <nav aria-label="Cnvrted, the product"><h3>Cnvrted, the product</h3><p>We’ve stopped working on this</p><a href="/story#cnvrted">What it was</a><a href="/creators">Creators</a></nav>
       <div><h3>Cnvrted Private Limited</h3><p>{ADDRESS.map((l) => <span>{l}</span>)}</p><p>CIN {CIN}</p></div>
     </div>
     <Wordmark class="big" />

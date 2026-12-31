@@ -19,7 +19,7 @@ h1, h2 { font-weight: 600; letter-spacing: -.045em; line-height: 1.04; text-wrap
 h1 { font-size: clamp(44px, 7.4vw, 112px); } h2 { font-size: clamp(34px, 4.6vw, 64px); }
 h3 { font-size: 18px; line-height: 1.4; font-weight: 600; }
 .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } .link:hover { text-decoration-thickness: 2px; }
-.go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; } .arrow { flex: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1); } .go:hover { text-decoration: underline; text-underline-offset: .25em; } a:hover > .arrow { transform: translateX(4px); } .door:hover .arrow { transform: translateY(4px); }
+.go { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; } .arrow { flex: none; transition: transform .25s cubic-bezier(.2, .8, .2, 1); } .go:hover { text-decoration: underline; text-underline-offset: .25em; } a:hover > .arrow { transform: translateX(4px); } .door:hover .arrow { transform: translateX(4px); }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border: 1px solid #000; background: #000; color: #fff; font: 600 15px/1 var(--open); white-space: nowrap; transition: background-color .15s, color .15s; }
 .btn:hover { background: #fff; color: #000; } .btn.line { background: #fff; color: #000; } .btn.line:hover { background: #000; color: #fff; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -28,7 +28,8 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 600; }
 
 /* ---- home: who we are, and the two products side by side ---- */
 .hero { padding-block: clamp(36px, 4.4vw, 64px) clamp(32px, 3.4vw, 48px); } .hero p { margin-top: clamp(20px, 2.4vw, 32px); max-width: 860px; font-size: clamp(18px, 1.65vw, 23px); line-height: 1.5; text-wrap: pretty; }
-.doors { display: flex; margin-bottom: 96px; } /* white after it, so each product starts on its own */
+.doors { display: flex; }
+.only { display: flex; flex-direction: column; min-height: 100svh; } .only main { flex: 1; display: flex; flex-direction: column; } .only .doors { flex: 1; } /* the home page: the two products run to the bottom of the screen */
 .door { position: relative; isolation: isolate; flex: 1 1 0; min-width: 0; min-height: clamp(260px, 37svh, 420px); display: flex; flex-direction: column; gap: 24px; justify-content: space-between; padding: 28px max(24px, 50vw - 640px) 28px 32px; color: #fff; overflow: hidden; transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1); }
 .door:first-child { padding-inline: max(24px, 50vw - 640px) 32px; } .door:is(:hover, :focus-visible) { flex-grow: 1.22; } .door:focus-visible { outline-color: #fff; outline-offset: -8px; }
 .door .status { width: fit-content; padding: 6px 12px; border: 1px solid #fff; font-weight: 600; font-size: 15px; line-height: 22px; } .door.mem .status { background: #fff; color: #006fe2; } .door .tags { display: flex; flex-wrap: wrap; gap: 8px; } .door.mem .status.date { background: none; color: #fff; }
@@ -105,7 +106,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 600; }
 @media (max-width: 1100px) { .looks { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) {
   main [id] { scroll-margin-top: 60px; }
-  .block, .world { padding-block: 56px; } .doors { margin-bottom: 48px; } .section-head { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
+  .block, .world { padding-block: 56px; } .section-head { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
   .mem-top, .split, .old-top, .cards, .write, .posts, .hello, .write-page { grid-template-columns: 1fr; }
   .chats { position: relative; inset: auto; flex-direction: column; align-items: stretch; gap: 12px; } .chat { width: 100%; } .split { gap: 24px; margin-top: 40px; }
   .old-top { margin-bottom: 32px; } .stage { padding: 104px 14px 0; } .peek { width: 142px; } .old .looks-title, .bye, .named { margin-top: 56px; }
@@ -113,7 +114,7 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 600; }
   .wall { columns: 2; column-gap: 16px; } .reels { grid-template-columns: 1fr 1fr; gap: 28px 14px; } .post { padding: 24px; } .post blockquote { font-size: 21px; } .bio p { font-size: 18px; }
 }
 @media (max-width: 640px) {
-  .doors { flex-direction: column; } .door, .door:first-child { flex: none; min-height: 230px; padding: 24px; }
+  .doors { flex-direction: column; } .door, .door:first-child { flex: 1 0 auto; min-height: 230px; padding: 24px; }
   .bye, .named { grid-template-columns: 1fr; gap: 24px; } .bye img { display: none; } .named img { width: 104px; } .bye p { font-size: 18px; } .founders { gap: 32px; }
 }
 @media (max-width: 560px) { .founders, .wall { grid-template-columns: 1fr; columns: 1; } .tally { padding: 16px; font-size: 20px; } .reel .play { left: 10px; bottom: 10px; width: 40px; height: 40px; } }

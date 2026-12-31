@@ -10,7 +10,8 @@
 
 ## Pages
 
-- [Home](https://www.cnvrted.com/): both products, and how the first led to Memularity
+- [Home](https://www.cnvrted.com/): the two products, Memularity and Cnvrted
+- [Our story](https://www.cnvrted.com/story): both products in detail, and how the first led to Memularity
 - [Team](https://www.cnvrted.com/team): everyone at Cnvrted, their roles and photos
 - [Dhruv Pradeep](https://www.cnvrted.com/dhruv-pradeep): who he is, and how to reach him
 - [Kailas Krsna](https://www.cnvrted.com/kailas-krsna): who he is, and how to reach him

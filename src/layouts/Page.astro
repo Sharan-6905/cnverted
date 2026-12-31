@@ -7,8 +7,8 @@ import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import graph from '../data/site-graph.json'; // who Cnvrted and its founders are, for search engines: on every page
-interface Props { title: string; description: string; image?: string; ld?: object; write?: boolean; index?: boolean }
-const { title, description, image = '/cnvrted-share.jpg', ld, write, index = true } = Astro.props;
+interface Props { title: string; description: string; image?: string; ld?: object; write?: boolean; only?: boolean; index?: boolean }
+const { title, description, image = '/cnvrted-share.jpg', ld, write, only = false, index = true } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
 ---
 <!doctype html>
@@ -27,10 +27,10 @@ const url = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
   <link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': ld ? [...graph, ld] : graph })} />
 </head>
-<body>
+<body class:list={{ only }}>
   <a class="skip" href="#main">Skip to content</a>
   <Header />
   <main id="main"><slot /></main>
-  <Footer write={write} />
+  {!only && <Footer write={write} />}
 </body>
 </html>

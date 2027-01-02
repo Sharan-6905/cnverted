@@ -15,7 +15,7 @@ export interface Founder extends Person { slug: string; email: string; photo: Ph
 export const FOUNDERS: Founder[] = [
   {
     slug: 'dhruv-pradeep', name: 'Dhruv Pradeep', role: 'Co-founder & CEO', email: 'dhruv@cnvrted.com',
-    links: [['LinkedIn', 'https://www.linkedin.com/in/dhruvprad/'], ['X', 'https://x.com/dhruvprad'], ['Website', 'https://dhruvpradeep.in/']],
+    links: [['LinkedIn', 'https://www.linkedin.com/in/dhruvprad/'], ['X', 'https://x.com/dhruvprad'], ['Website', 'https://dhruvprad.com/']],
     photo: photo('/dhruv-pradeep.webp', 960, 1200, 'Dhruv Pradeep, co-founder and CEO of Cnvrted, smiling with arms crossed'),
     bio: [
       'Born and raised in Bangalore. I like building things, figuring stuff out and listening to good music.',
